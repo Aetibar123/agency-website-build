@@ -244,6 +244,8 @@ export default function WorkPageClient() {
                       ? workProjects.length
                       : workProjects.filter((p) => p.category === cat.id).length;
 
+                  if (cat.id !== "all" && count === 0) return null;
+
                   return (
                     <motion.div
                       key={cat.id}
@@ -418,7 +420,7 @@ export default function WorkPageClient() {
               const categoryLabel = project.category || "Digital Solutions";
 
               return (
-                <Grid size={{ xs: 12, md: 6, lg: 4 }} key={project.slug}>
+                <Grid size={{ xs: 12, md: 6, lg: filteredProjects.length <= 2 || filteredProjects.length === 4 ? 6 : 4 }} key={project.slug}>
                   <motion.div
                     initial={{ opacity: 0, y: 35 }}
                     whileInView={{ opacity: 1, y: 0 }}

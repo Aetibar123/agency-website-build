@@ -1,11 +1,12 @@
 import React from "react";
 import { Metadata } from "next";
 import HomeHero from "../components/home/HomeHero";
-import HomeIntroduction from "../components/home/HomeIntroduction";
+import HomeWhyWorkWithUs from "../components/home/HomeWhyWorkWithUs";
 import HomeServices from "../components/home/HomeServices";
+import HomeIndustrySolutions from "../components/home/HomeIndustrySolutions";
 import HomeWork from "../components/home/HomeWork";
 import HomeProcess from "../components/home/HomeProcess";
-import HomeWhyAetibar from "../components/home/HomeWhyAetibar";
+import HomeFaqSection from "../components/home/HomeFaqSection";
 import HomeCtaSection from "../components/home/HomeCtaSection";
 import HomeScrollProgress from "../components/home/HomeScrollProgress";
 
@@ -405,22 +406,25 @@ export default function HomePage() {
       {/* Section 1: Hero */}
       <HomeHero />
 
-      {/* Section 2: Introduction */}
-      <HomeIntroduction />
+      {/* Section 2: Why Work With Us */}
+      <HomeWhyWorkWithUs />
 
-      {/* Section 3: Services */}
-      <HomeServices />
-
-      {/* Section 4: Our Work */}
+      {/* Section 3: Our Work */}
       <HomeWork />
 
-      {/* Section 5: How We Work */}
+      {/* Section 4: Services */}
+      <HomeServices />
+
+      {/* Section 5: Solutions for Industries (Draft/Dummy) */}
+      <HomeIndustrySolutions />
+
+      {/* Section 6: How We Work */}
       <HomeProcess />
 
-      {/* Section 6: Why Aetibar */}
-      <HomeWhyAetibar />
+      {/* Section 7: Frequently Asked Questions */}
+      <HomeFaqSection />
 
-      {/* Section 7: Final CTA */}
+      {/* Section 8: Final CTA */}
       <HomeCtaSection />
     </main>
   );

@@ -1,14 +1,17 @@
 "use client";
 import React from "react";
-import { Box, Container, Grid, Typography, Button, Chip } from "@mui/material";
+import { Box, Container, Grid, Typography, Button } from "@mui/material";
 import Link from "next/link";
 import Image from "next/image";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
+import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
+import SmartphoneRoundedIcon from "@mui/icons-material/SmartphoneRounded";
 import { motion } from "framer-motion";
 import { workProjects } from "../../data/workData";
 
-// Featured selection representing client work, internal systems, and prototypes
-const featuredProjects = workProjects.slice(0, 6);
+// Featured selection displayed on homepage (fixed count of 4 cards)
+const featuredProjects = workProjects.slice(0, 4);
 
 export default function HomeWork() {
   return (
@@ -76,7 +79,7 @@ export default function HomeWork() {
                   textTransform: "uppercase",
                 }}
               >
-                PROVEN CLIENT WORK &bull; MEASURABLE RESULTS
+                Our WORK &bull; MEASURABLE RESULTS
               </Typography>
             </Box>
 
@@ -122,197 +125,259 @@ export default function HomeWork() {
           </Box>
         </motion.div>
 
-        <Grid container spacing={3.5}>
+        <Grid container spacing={2.5}>
           {featuredProjects.map((project, idx) => {
-            const isProduction = project.projectType === "Production Build" || project.projectType === "Client Project";
-            const isPrototype = project.projectType === "Prototype" || project.projectType === "Product Exploration";
+            const isMobileApp = project.category === "Mobile Apps";
 
             return (
-              <Grid size={{ xs: 12, md: 6, lg: 4 }} key={project.slug}>
+              <Grid
+                size={{
+                  xs: 12,
+                  sm: 6,
+                  lg: featuredProjects.length <= 2 ? 6 : featuredProjects.length === 4 ? 3 : 4,
+                }}
+                key={project.slug}
+              >
                 <motion.div
                   initial={{ opacity: 0, y: 55 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.85, delay: (idx % 3) * 0.16 + Math.floor(idx / 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.85, delay: (idx % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                   style={{ height: "100%" }}
                 >
-                  <Box
-                    sx={{
-                    bgcolor: "#FFFFFF",
-                    borderRadius: { xs: "20px", md: "24px" },
-                    border: "1px solid rgba(24, 61, 53, 0.08)",
-                    overflow: "hidden",
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    boxShadow: "0 2px 8px rgba(24, 61, 53, 0.02)",
-                    transition: "all 0.3s ease",
-                    "&:hover": {
-                      transform: "translateY(-4px)",
-                      boxShadow: "0 18px 36px -12px rgba(61, 118, 93, 0.12)",
-                      borderColor: "rgba(61, 118, 93, 0.4)",
-                    },
-                  }}
-                >
-                  <Box>
-                    {/* Project Preview Image */}
+                  <Link
+                    href={`/work/${project.slug}`}
+                    style={{ textDecoration: "none", display: "block", height: "100%" }}
+                  >
                     <Box
                       sx={{
                         position: "relative",
-                        width: "100%",
-                        height: 220,
-                        bgcolor: "#F4F4F5",
+                        bgcolor: "#183D35",
+                        borderRadius: "20px",
+                        border: "1px solid rgba(24, 61, 53, 0.14)",
                         overflow: "hidden",
+                        width: "100%",
+                        maxWidth: { xs: 310, sm: "100%" },
+                        mx: "auto",
+                        aspectRatio: "4 / 5",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        boxShadow: "0 8px 24px rgba(24, 61, 53, 0.08)",
+                        transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                        "&:hover": {
+                          transform: "translateY(-5px)",
+                          boxShadow: "0 22px 42px -14px rgba(24, 61, 53, 0.32)",
+                          borderColor: "rgba(61, 118, 93, 0.55)",
+                          "& .card-bg-image": {
+                            transform: "scale(1.05)",
+                          },
+                          "& .card-arrow-btn": {
+                            bgcolor: "#FFFFFF",
+                            color: "#183D35",
+                            transform: "translate(2px, -2px)",
+                          },
+                        },
                       }}
                     >
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        style={{ objectFit: "cover" }}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                      {/* Badge in top right */}
+                      {/* Full-Card Background Image */}
+                      <Box
+                        className="card-bg-image"
+                        sx={{
+                          position: "absolute",
+                          inset: 0,
+                          transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                          zIndex: 0,
+                        }}
+                      >
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          style={{ objectFit: "cover", objectPosition: "center" }}
+                          sizes="(max-width: 600px) 310px, (max-width: 1200px) 50vw, 25vw"
+                        />
+                      </Box>
+
+                      {/* Smooth Feathered Blur + Dark Gradient Scrim at bottom */}
                       <Box
                         sx={{
                           position: "absolute",
-                          top: 12,
-                          right: 12,
+                          inset: 0,
+                          background:
+                            "linear-gradient(180deg, rgba(14, 34, 29, 0.14) 0%, rgba(14, 34, 29, 0.0) 24%, rgba(14, 34, 29, 0.0) 40%, rgba(14, 34, 29, 0.74) 63%, rgba(14, 34, 29, 0.94) 100%)",
+                          zIndex: 1,
+                          pointerEvents: "none",
+                        }}
+                      />
+
+                      {/* Subtle top-to-bottom soft backdrop blur band behind bottom copy only */}
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: "48%",
+                          backdropFilter: "blur(6px)",
+                          WebkitBackdropFilter: "blur(6px)",
+                          maskImage: "linear-gradient(180deg, transparent 0%, black 38%)",
+                          WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 38%)",
+                          zIndex: 1,
+                          pointerEvents: "none",
+                        }}
+                      />
+
+                      {/* Top Row: Unified Premium Platform Badge + Subtle Open Arrow */}
+                      <Box
+                        sx={{
+                          position: "relative",
+                          zIndex: 2,
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          p: 1.75,
                         }}
                       >
-                        <Chip
-                          label={project.projectType}
-                          size="small"
+                        <Box
                           sx={{
-                            bgcolor: isProduction
-                              ? "#16A34A"
-                              : isPrototype
-                              ? "#3D765D"
-                              : "#4B5563",
-                            color: "#FFFFFF",
-                            fontWeight: 700,
-                            fontFamily: "monospace",
-                            letterSpacing: "0.04em",
-                            fontSize: "0.72rem",
-                            boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 0.75,
+                            px: 1.3,
+                            py: 0.55,
+                            borderRadius: "9999px",
+                            bgcolor: isMobileApp
+                              ? "rgba(61, 118, 93, 0.92)"
+                              : "rgba(15, 38, 33, 0.82)",
+                            backdropFilter: "blur(12px)",
+                            WebkitBackdropFilter: "blur(12px)",
+                            border: isMobileApp
+                              ? "1px solid rgba(216, 229, 213, 0.42)"
+                              : "1px solid rgba(255, 255, 255, 0.2)",
+                            boxShadow: "0 4px 14px rgba(0, 0, 0, 0.18)",
                           }}
-                        />
-                      </Box>
-                    </Box>
-
-                    {/* Content */}
-                    <Box sx={{ p: { xs: 3, sm: 3.5 } }}>
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: "#3D765D",
-                          fontWeight: 700,
-                          fontSize: "0.75rem",
-                          letterSpacing: "0.06em",
-                          textTransform: "uppercase",
-                          fontFamily: "monospace",
-                          display: "block",
-                          mb: 1,
-                        }}
-                      >
-                        {project.clientType}
-                      </Typography>
-
-                      <Typography
-                        variant="h3"
-                        sx={{
-                          fontFamily: '"DM Serif Display", serif',
-                          fontSize: { xs: "1.15rem", sm: "1.2rem", md: "1.25rem" },
-                          fontWeight: 400,
-                          letterSpacing: "-0.015em",
-                          color: "#183D35",
-                          lineHeight: 1.3,
-                          mb: 1.5,
-                          textWrap: "balance",
-                          display: "-webkit-box",
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: "vertical",
-                          overflow: "hidden",
-                        }}
-                      >
-                        {project.title}
-                      </Typography>
-
-                      <Typography
-                        sx={{
-                          fontSize: "0.9rem",
-                          lineHeight: 1.65,
-                          color: "#52525B",
-                          mb: 2.5,
-                        }}
-                      >
-                        {project.summary}
-                      </Typography>
-
-                      {/* Technologies */}
-                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mb: 2 }}>
-                        {project.technology.slice(0, 4).map((tech, i) => (
+                        >
+                          {isMobileApp ? (
+                            <SmartphoneRoundedIcon sx={{ fontSize: 13, color: "#D8E5D5" }} />
+                          ) : (
+                            <LanguageRoundedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />
+                          )}
                           <Typography
-                            key={i}
-                            variant="caption"
                             sx={{
-                              px: 1.2,
-                              py: 0.4,
-                              borderRadius: "6px",
-                              bgcolor: "rgba(24, 61, 53, 0.04)",
-                              color: "#52525B",
-                              fontSize: "0.75rem",
-                              fontWeight: 600,
-                              fontFamily: "monospace",
+                              color: "#FFFFFF",
+                              fontSize: "0.66rem",
+                              fontWeight: 700,
+                              letterSpacing: "0.07em",
+                              textTransform: "uppercase",
+                              lineHeight: 1,
                             }}
                           >
-                            {tech}
+                            {isMobileApp ? "Mobile App" : "Website"}
                           </Typography>
-                        ))}
-                      </Box>
-                    </Box>
-                  </Box>
+                          <Box
+                            sx={{
+                              width: 3,
+                              height: 3,
+                              borderRadius: "50%",
+                              bgcolor: "rgba(255, 255, 255, 0.45)",
+                            }}
+                          />
+                          <Typography
+                            sx={{
+                              color: "rgba(255, 255, 255, 0.78)",
+                              fontSize: "0.62rem",
+                              fontWeight: 600,
+                              letterSpacing: "0.05em",
+                              textTransform: "uppercase",
+                              lineHeight: 1,
+                            }}
+                          >
+                            Concept
+                          </Typography>
+                        </Box>
 
-                  {/* Card Action Link */}
-                  <Box
-                    sx={{
-                      px: { xs: 3, sm: 3.5 },
-                      pb: 3,
-                      pt: 1,
-                    }}
-                  >
-                    <Link href={`/work/${project.slug}`} style={{ textDecoration: "none" }}>
-                      <Button
-                        variant="text"
-                        endIcon={<ArrowForwardIcon sx={{ fontSize: 15 }} />}
+                        <Box
+                          className="card-arrow-btn"
+                          sx={{
+                            width: 28,
+                            height: 28,
+                            borderRadius: "50%",
+                            bgcolor: "rgba(15, 38, 33, 0.72)",
+                            backdropFilter: "blur(10px)",
+                            WebkitBackdropFilter: "blur(10px)",
+                            border: "1px solid rgba(255, 255, 255, 0.22)",
+                            color: "#FFFFFF",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            transition: "all 0.25s ease",
+                          }}
+                        >
+                          <ArrowOutwardRoundedIcon sx={{ fontSize: 14 }} />
+                        </Box>
+                      </Box>
+
+                      {/* Structured Bottom Content: Larger Title Above Hairline + 2-Line Description Below */}
+                      <Box
                         sx={{
-                          p: 0,
-                          color: "#183D35",
-                          fontWeight: 700,
-                          fontSize: "0.85rem",
-                          textTransform: "none",
-                          "&:hover": {
-                            color: "#3D765D",
-                            bgcolor: "transparent",
-                            "& .MuiButton-endIcon": {
-                              transform: "translateX(3px)",
-                            },
-                          },
-                          "& .MuiButton-endIcon": {
-                            transition: "transform 0.2s ease",
-                          },
+                          position: "relative",
+                          zIndex: 2,
+                          px: 2.25,
+                          pb: 2.25,
+                          pt: 1.5,
                         }}
                       >
-                        Read Full Case Study
-                      </Button>
-                    </Link>
-                  </Box>
-                </Box>
-              </motion.div>
-            </Grid>
-          );
-        })}
+                        <Typography
+                          variant="h3"
+                          sx={{
+                            fontFamily: '"DM Serif Display", serif',
+                            fontSize: { xs: "1.22rem", sm: "1.24rem", md: "1.58rem" },
+                            fontWeight: 400,
+                            letterSpacing: "-0.015em",
+                            color: "#FFFFFF",
+                            lineHeight: 1.2,
+                            minHeight: "2.4em",
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                            mb: 1,
+                            textShadow: "0 2px 12px rgba(0, 0, 0, 0.45)",
+                            textWrap: "balance",
+                          }}
+                        >
+                          {project.title}
+                        </Typography>
+
+                        <Box
+                          sx={{
+                            borderTop: "1px solid rgba(255, 255, 255, 0.22)",
+                            pt: 1,
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontSize: "0.82rem",
+                              lineHeight: 1.48,
+                              color: "rgba(255, 255, 255, 0.88)",
+                              textShadow: "0 1px 8px rgba(0, 0, 0, 0.38)",
+                              display: "-webkit-box",
+                              WebkitLineClamp: 2,
+                              WebkitBoxOrient: "vertical",
+                              overflow: "hidden",
+                            }}
+                          >
+                            {project.summary}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </Box>
+                  </Link>
+                </motion.div>
+              </Grid>
+            );
+          })}
       </Grid>
 
       {/* Centered Action Button */}
