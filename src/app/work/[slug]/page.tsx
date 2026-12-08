@@ -10,6 +10,8 @@ import OakHavenCaseStudy from "../../../components/work/oak-haven/OakHavenCaseSt
 import PaidAdsCreativeShowcaseCaseStudy from "../../../components/work/paid-ads-showcase/PaidAdsCreativeShowcaseCaseStudy";
 import SeoSearchVisibilityCaseStudy from "../../../components/work/seo-showcase/SeoSearchVisibilityCaseStudy";
 import SmmContentPresenceCaseStudy from "../../../components/work/smm-showcase/SmmContentPresenceCaseStudy";
+import SmmMonthlyCampaignCaseStudy from "../../../components/work/smm-monthly/SmmMonthlyCampaignCaseStudy";
+import AiLeadAutomationCaseStudy from "../../../components/work/ai-lead-automation/AiLeadAutomationCaseStudy";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -214,6 +216,34 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           }}
         />
         <SmmContentPresenceCaseStudy project={project} />
+      </>
+    );
+  }
+
+  if (project.slug === "social-media-management-monthly-campaign") {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleSchema),
+          }}
+        />
+        <SmmMonthlyCampaignCaseStudy project={project} />
+      </>
+    );
+  }
+
+  if (project.slug === "ai-lead-management-automation") {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleSchema),
+          }}
+        />
+        <AiLeadAutomationCaseStudy project={project} />
       </>
     );
   }

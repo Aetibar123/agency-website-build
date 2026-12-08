@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,9 +14,15 @@ import {
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { motion } from "framer-motion";
 import { WorkProject } from "../../../data/workData";
+import { ProjectDetailsSection } from "../ProjectDetailsSection";
+import {
+  ProjectScrollProgress,
+  useAutoPreviewTabs,
+  PreviewAutoSwitchBadge,
+  ProjectTabTransition,
+} from "../ProjectMotion";
 
 interface Props {
   project: WorkProject;
@@ -249,9 +255,11 @@ const designHighlights = [
   },
 ];
 
+const mobilePreviewGroupIds = mobilePreviewGroups.map((g) => g.id);
+
 export default function IronvaultCaseStudy({ project }: Props) {
-  const [activeTab, setActiveTab] =
-    useState<(typeof mobilePreviewGroups)[number]["id"]>("home-nav");
+  const { activeTab, isPinned, isHovered, selectTab, resumeAuto, hoverProps } =
+    useAutoPreviewTabs(mobilePreviewGroupIds, 3500);
 
   const currentGroup =
     mobilePreviewGroups.find((g) => g.id === activeTab) ||
@@ -282,6 +290,7 @@ export default function IronvaultCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
+          <ProjectScrollProgress />
           <Box
             sx={{
               display: "flex",
@@ -438,7 +447,8 @@ export default function IronvaultCaseStudy({ project }: Props) {
                         py: 1.25,
                         fontSize: "0.95rem",
                         fontWeight: 700,
-                        "&:hover": { bgcolor: "#183D35" },
+                        transition: "all 0.25s ease",
+                        "&:hover": { bgcolor: "#183D35", transform: "translateY(-2px)" },
                       }}
                     >
                       View Live Demo
@@ -458,9 +468,11 @@ export default function IronvaultCaseStudy({ project }: Props) {
                         py: 1.25,
                         fontSize: "0.95rem",
                         fontWeight: 600,
+                        transition: "all 0.25s ease",
                         "&:hover": {
                           borderColor: "#3D765D",
                           bgcolor: "#FFFFFF",
+                          transform: "translateY(-2px)",
                         },
                       }}
                     >
@@ -552,39 +564,47 @@ export default function IronvaultCaseStudy({ project }: Props) {
               </Typography>
             </Box>
 
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-              {mobilePreviewGroups.map((group) => {
-                const active = group.id === activeTab;
-                return (
-                  <Button
-                    key={group.id}
-                    onClick={() => setActiveTab(group.id)}
-                    variant={active ? "contained" : "outlined"}
-                    size="small"
-                    sx={{
-                      borderRadius: "9999px",
-                      px: 2.2,
-                      py: 0.75,
-                      fontSize: "0.82rem",
-                      fontWeight: 600,
-                      bgcolor: active ? "#183D35" : "#FFFFFF",
-                      color: active ? "#FFFFFF" : "#183D35",
-                      borderColor: active
-                        ? "#183D35"
-                        : "rgba(24, 61, 53, 0.16)",
-                      "&:hover": {
-                        bgcolor: active ? "#183D35" : "#F7F7F2",
-                        borderColor: "#3D765D",
-                      },
-                    }}
-                  >
-                    {group.label}
-                  </Button>
-                );
-              })}
+            <Box sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "flex-start", md: "flex-end" }, gap: 1.2 }}>
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                {mobilePreviewGroups.map((group) => {
+                  const active = group.id === activeTab;
+                  return (
+                    <Button
+                      key={group.id}
+                      onClick={() => selectTab(group.id)}
+                      variant={active ? "contained" : "outlined"}
+                      size="small"
+                      sx={{
+                        borderRadius: "9999px",
+                        px: 2.2,
+                        py: 0.75,
+                        fontSize: "0.82rem",
+                        fontWeight: 600,
+                        bgcolor: active ? "#183D35" : "#FFFFFF",
+                        color: active ? "#FFFFFF" : "#183D35",
+                        borderColor: active
+                          ? "#183D35"
+                          : "rgba(24, 61, 53, 0.16)",
+                        "&:hover": {
+                          bgcolor: active ? "#183D35" : "#F7F7F2",
+                          borderColor: "#3D765D",
+                        },
+                      }}
+                    >
+                      {group.label}
+                    </Button>
+                  );
+                })}
+              </Box>
+              <PreviewAutoSwitchBadge
+                isPinned={isPinned}
+                isHovered={isHovered}
+                onResume={resumeAuto}
+              />
             </Box>
           </Box>
 
+          <ProjectTabTransition activeKey={activeTab} hoverProps={hoverProps}>
           <Box
             sx={{
               p: { xs: 3, sm: 4, md: 5 },
@@ -631,6 +651,7 @@ export default function IronvaultCaseStudy({ project }: Props) {
               {currentGroup.caption}
             </Typography>
           </Box>
+          </ProjectTabTransition>
         </Container>
       </Box>
 
@@ -764,246 +785,26 @@ export default function IronvaultCaseStudy({ project }: Props) {
       {/* ===================================================================== */}
       {/* SECTION 4: PROJECT DETAILS & TRANSPARENCY                             */}
       {/* ===================================================================== */}
-      <Box
-        component="section"
-        sx={{
-          py: { xs: 9, md: 12 },
-          bgcolor: "#FFFFFF",
-          borderBottom: "1px solid rgba(24, 61, 53, 0.08)",
-        }}
-      >
-        <Container maxWidth="xl">
-          <Box sx={{ maxWidth: 740, mb: 5 }}>
-            <Typography
-              sx={{
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                color: "#3D765D",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                mb: 1.2,
-              }}
-            >
-              Project Details
-            </Typography>
-            <Typography
-              variant="h2"
-              sx={{
-                fontFamily: '"DM Serif Display", serif',
-                fontSize: { xs: "1.85rem", sm: "2.35rem", md: "2.65rem" },
-                fontWeight: 400,
-                color: "#183D35",
-                lineHeight: 1.2,
-                mb: 1.5,
-              }}
-            >
-              Concept Format &amp; Verified Details
-            </Typography>
-            <Typography sx={{ fontSize: "0.96rem", color: "#52525B", lineHeight: 1.7 }}>
-              Showcased screens are mobile-responsive website views captured at
-              390×844 and presented as a mobile experience concept—no native
-              mobile app was developed. Products, prices, testimonials, and store
-              checkout are demonstration samples only.
-            </Typography>
-          </Box>
-
-          <Grid container spacing={3}>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box
-                sx={{
-                  p: 3,
-                  borderRadius: "16px",
-                  bgcolor: "#F7F7F2",
-                  height: "100%",
-                  border: "1px solid rgba(24, 61, 53, 0.08)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: "0.74rem",
-                    fontWeight: 700,
-                    color: "#3D765D",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    mb: 1,
-                  }}
-                >
-                  Category &amp; Type
-                </Typography>
-                <Typography
-                  sx={{
-                    fontSize: "1rem",
-                    fontWeight: 700,
-                    color: "#183D35",
-                    mb: 0.6,
-                  }}
-                >
-                  Mobile App Development Concept
-                </Typography>
-                <Typography
-                  sx={{ fontSize: "0.86rem", color: "#52525B", lineHeight: 1.55 }}
-                >
-                  Self-Initiated Concept Project presenting responsive mobile
-                  website screens inside device mockups.
-                </Typography>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box
-                sx={{
-                  p: 3,
-                  borderRadius: "16px",
-                  bgcolor: "#F7F7F2",
-                  height: "100%",
-                  border: "1px solid rgba(24, 61, 53, 0.08)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: "0.74rem",
-                    fontWeight: 700,
-                    color: "#3D765D",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    mb: 1.2,
-                  }}
-                >
-                  Verified Technologies
-                </Typography>
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
-                  {project.technology.map((tech) => (
-                    <Chip
-                      key={tech}
-                      label={tech}
-                      size="small"
-                      sx={{
-                        bgcolor: "#FFFFFF",
-                        color: "#183D35",
-                        fontWeight: 600,
-                        fontSize: "0.74rem",
-                        fontFamily: "monospace",
-                        border: "1px solid rgba(24, 61, 53, 0.08)",
-                      }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box
-                sx={{
-                  p: 3,
-                  borderRadius: "16px",
-                  bgcolor: "#F7F7F2",
-                  height: "100%",
-                  border: "1px solid rgba(24, 61, 53, 0.08)",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: "0.74rem",
-                    fontWeight: 700,
-                    color: "#3D765D",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    mb: 1,
-                  }}
-                >
-                  Verified Prototype Scope
-                </Typography>
-                <Stack spacing={0.7}>
-                  {[
-                    "Mobile hero, menu drawer & brand story (/story)",
-                    "Filterable supplement catalogue (/supplements)",
-                    "Gym overview (/gym) & demo bag (/cart)",
-                  ].map((line) => (
-                    <Box
-                      key={line}
-                      sx={{ display: "flex", alignItems: "flex-start", gap: 0.8 }}
-                    >
-                      <CheckCircleOutlineRoundedIcon
-                        sx={{
-                          fontSize: 15,
-                          color: "#3D765D",
-                          mt: 0.3,
-                          flexShrink: 0,
-                        }}
-                      />
-                      <Typography sx={{ fontSize: "0.84rem", color: "#52525B" }}>
-                        {line}
-                      </Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box
-                sx={{
-                  p: 3,
-                  borderRadius: "16px",
-                  bgcolor: "#F7F7F2",
-                  height: "100%",
-                  border: "1px solid rgba(24, 61, 53, 0.08)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Box>
-                  <Typography
-                    sx={{
-                      fontSize: "0.74rem",
-                      fontWeight: 700,
-                      color: "#3D765D",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.05em",
-                      mb: 1,
-                    }}
-                  >
-                    Original Prototype URL
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "0.84rem",
-                      color: "#52525B",
-                      wordBreak: "break-all",
-                      mb: 2,
-                    }}
-                  >
-                    {LIVE_DEMO_URL}
-                  </Typography>
-                </Box>
-                <a
-                  href={LIVE_DEMO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: "none" }}
-                >
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    endIcon={<OpenInNewOutlinedIcon sx={{ fontSize: 15 }} />}
-                    sx={{
-                      borderColor: "rgba(24, 61, 53, 0.22)",
-                      color: "#183D35",
-                      bgcolor: "#FFFFFF",
-                      borderRadius: "9999px",
-                      fontWeight: 600,
-                      "&:hover": { borderColor: "#3D765D", bgcolor: "#FFFFFF" },
-                    }}
-                  >
-                    Open Live Demo
-                  </Button>
-                </a>
-              </Box>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
+      <ProjectDetailsSection
+        title="Concept Format & Verified Details"
+        subtitle="Showcased screens are mobile-responsive website views captured at 390×844 and presented as a mobile experience concept—no native mobile app was developed. Products, prices, testimonials, and store checkout are demonstration samples only."
+        bgColor="#FFFFFF"
+        cardBgColor="#F7F7F2"
+        categoryTitle="Mobile App Development Concept"
+        categorySubtitle="Self-Initiated Concept Project presenting responsive mobile website screens inside device mockups."
+        categoryMeta="390×844 Responsive Mobile Concept"
+        techHeading="Verified Technologies"
+        technologies={project.technology}
+        scopeHeading="Verified Prototype Scope"
+        scopeItems={[
+          "Mobile hero, menu drawer & brand story (/story)",
+          "Filterable supplement catalogue (/supplements)",
+          "Gym overview (/gym) & demo bag (/cart)",
+        ]}
+        demoHeading="Original Prototype URL"
+        demoUrl={LIVE_DEMO_URL}
+        demoCtaLabel="Open Live Demo"
+      />
 
       {/* ===================================================================== */}
       {/* SECTION 5: RELATED SERVICE & CTA                                      */}

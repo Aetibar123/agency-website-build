@@ -16,6 +16,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { motion } from "framer-motion";
 import { WorkProject } from "../../../data/workData";
+import { ProjectScrollProgress } from "../ProjectMotion";
 
 interface Props {
   project: WorkProject;
@@ -213,6 +214,7 @@ export default function OakHavenCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
+          <ProjectScrollProgress />
           <Box
             sx={{
               display: "flex",
@@ -253,9 +255,19 @@ export default function OakHavenCaseStudy({ project }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Box sx={{ maxWidth: 980, mb: { xs: 4, md: 5 } }}>
+            <Box
+              sx={{
+                maxWidth: 980,
+                mb: { xs: 4, md: 5 },
+              }}
+            >
               <Box
-                sx={{ display: "flex", flexWrap: "wrap", gap: 1.2, mb: 2.5 }}
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.2,
+                  mb: 2.5,
+                }}
               >
                 <Chip
                   label="Self-Initiated Campaign Concept"
@@ -380,7 +392,13 @@ export default function OakHavenCaseStudy({ project }: Props) {
                 ))}
               </Grid>
 
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.8 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.8,
+                }}
+              >
                 <Link href="#campaign-dashboards" style={{ textDecoration: "none" }}>
                   <Button
                     variant="contained"
