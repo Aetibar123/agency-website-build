@@ -7,11 +7,77 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
 import SmartphoneRoundedIcon from "@mui/icons-material/SmartphoneRounded";
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import AdsClickOutlinedIcon from "@mui/icons-material/AdsClickOutlined";
+import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
+import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import { motion } from "framer-motion";
-import { workProjects } from "../../data/workData";
+import { workProjects, WorkProject } from "../../data/workData";
 
-// Featured selection displayed on homepage (fixed count of 4 cards)
-const featuredProjects = workProjects.slice(0, 4);
+// Featured 8-card showcase covering all core digital service categories (4x2 grid)
+const featuredSlugs = [
+  "royal-marble-industries-website",
+  "auren-luxury-real-estate-website",
+  "premium-collections-ecommerce-website",
+  "ironvault-fitness-mobile-app-concept",
+  "ai-lead-management-automation",
+  "seo-search-visibility-showcase",
+  "paid-advertising-creative-showcase",
+  "social-media-marketing-showcase",
+];
+
+const featuredProjects = featuredSlugs
+  .map((slug) => workProjects.find((project) => project.slug === slug))
+  .filter((project): project is WorkProject => Boolean(project));
+
+function getCardServiceBadge(project: WorkProject) {
+  if (project.slug === "premium-collections-ecommerce-website") {
+    return {
+      label: "E-Commerce",
+      icon: <StorefrontOutlinedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+      highlight: false,
+    };
+  }
+  switch (project.category) {
+    case "Mobile Apps":
+      return {
+        label: "Mobile App",
+        icon: <SmartphoneRoundedIcon sx={{ fontSize: 13, color: "#D8E5D5" }} />,
+        highlight: true,
+      };
+    case "SEO":
+      return {
+        label: "SEO",
+        icon: <SearchRoundedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+        highlight: false,
+      };
+    case "Paid Advertising":
+      return {
+        label: "Paid Ads",
+        icon: <AdsClickOutlinedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+        highlight: false,
+      };
+    case "Social Media Marketing":
+      return {
+        label: "Social Media",
+        icon: <ShareOutlinedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+        highlight: false,
+      };
+    case "AI Automation":
+      return {
+        label: "AI Automation",
+        icon: <SmartToyOutlinedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+        highlight: false,
+      };
+    default:
+      return {
+        label: "Website",
+        icon: <LanguageRoundedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />,
+        highlight: false,
+      };
+  }
+}
 
 export default function HomeWork() {
   return (
@@ -48,7 +114,7 @@ export default function HomeWork() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Box sx={{ maxWidth: { xs: "100%", sm: 800, md: 880 }, textAlign: "left", mb: { xs: 6, md: 7.5 } }}>
+          <Box sx={{ maxWidth: { xs: "100%", sm: 800, md: 880 }, mx: "auto", textAlign: "center", mb: { xs: 6, md: 7.5 } }}>
             <Box
               sx={{
                 display: "inline-flex",
@@ -79,7 +145,7 @@ export default function HomeWork() {
                   textTransform: "uppercase",
                 }}
               >
-                Our WORK &bull; MEASURABLE RESULTS
+                Our WORK &bull; DIGITAL SOLUTIONS
               </Typography>
             </Box>
 
@@ -96,7 +162,7 @@ export default function HomeWork() {
                 mb: 2.2,
               }}
             >
-              Real Projects That Delivered{" "}
+              See How We Turn Business Needs {" "}
               <Box
                 component="span"
                 sx={{
@@ -107,7 +173,7 @@ export default function HomeWork() {
                   WebkitTextFillColor: "transparent",
                 }}
               >
-                Real Business Growth.
+                Into Digital Solutions.
               </Box>
             </Typography>
 
@@ -117,32 +183,39 @@ export default function HomeWork() {
                 lineHeight: 1.7,
                 color: "#52525B",
                 maxWidth: { xs: "100%", md: 740, lg: 780 },
+                mx: "auto",
                 fontWeight: 400,
               }}
             >
-             Discover how we help businesses improve website performance, Google visibility, generate qualified enquiries, and automate repetitive tasks with AI.
+             Explore how we approach website development, improve search visibility, create engaging social media campaigns, run paid advertising, and build AI-powered automation for business needs.
             </Typography>
           </Box>
         </motion.div>
 
-        <Grid container spacing={2.5}>
+        <Grid container spacing={2.5} sx={{ justifyContent: "center" }}>
           {featuredProjects.map((project, idx) => {
-            const isMobileApp = project.category === "Mobile Apps";
+            const badgeMeta = getCardServiceBadge(project);
 
             return (
               <Grid
                 size={{
                   xs: 12,
                   sm: 6,
-                  lg: featuredProjects.length <= 2 ? 6 : featuredProjects.length === 4 ? 3 : 4,
+                  lg:
+                    featuredProjects.length <= 2
+                      ? 6
+                      : featuredProjects.length === 4 || featuredProjects.length === 8
+                        ? 3
+                        : 4,
                 }}
                 key={project.slug}
               >
                 <motion.div
-                  initial={{ opacity: 0, y: 55 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.85, delay: (idx % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: 45, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ y: -7 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.65, delay: (idx % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   style={{ height: "100%" }}
                 >
                   <Link
@@ -164,38 +237,45 @@ export default function HomeWork() {
                         flexDirection: "column",
                         justifyContent: "space-between",
                         boxShadow: "0 8px 24px rgba(24, 61, 53, 0.08)",
-                        transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                        transition: "box-shadow 0.35s ease, border-color 0.35s ease",
+                        "@keyframes cardImgShimmer": {
+                          "0%": { backgroundPosition: "-200% 0" },
+                          "100%": { backgroundPosition: "200% 0" },
+                        },
                         "&:hover": {
-                          transform: "translateY(-5px)",
-                          boxShadow: "0 22px 42px -14px rgba(24, 61, 53, 0.32)",
-                          borderColor: "rgba(61, 118, 93, 0.55)",
+                          boxShadow: "0 24px 48px -12px rgba(24, 61, 53, 0.38)",
+                          borderColor: "rgba(125, 211, 168, 0.55)",
                           "& .card-bg-image": {
-                            transform: "scale(1.05)",
+                            transform: "scale(1.07)",
                           },
                           "& .card-arrow-btn": {
                             bgcolor: "#FFFFFF",
                             color: "#183D35",
-                            transform: "translate(2px, -2px)",
+                            transform: "translate(2px, -2px) scale(1.08)",
                           },
                         },
                       }}
                     >
-                      {/* Full-Card Background Image */}
+                      {/* Full-Card Background Image with Loading Shimmer */}
                       <Box
                         className="card-bg-image"
                         sx={{
                           position: "absolute",
                           inset: 0,
-                          transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                          transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+                          backgroundImage:
+                            "linear-gradient(90deg, #183D35 25%, #235449 50%, #183D35 75%)",
+                          backgroundSize: "200% 100%",
+                          animation: "cardImgShimmer 1.8s infinite linear",
                           zIndex: 0,
                         }}
                       >
                         <Image
-                          src={project.image}
+                          src={project.homeImage || project.image}
                           alt={project.title}
                           fill
-                          style={{ objectFit: "cover", objectPosition: "center" }}
-                          sizes="(max-width: 600px) 310px, (max-width: 1200px) 50vw, 25vw"
+                          style={{ objectFit: "cover", objectPosition: "top center" }}
+                          sizes="(max-width: 600px) 310px, (max-width: 1200px) 340px, 360px"
                         />
                       </Box>
 
@@ -228,7 +308,7 @@ export default function HomeWork() {
                         }}
                       />
 
-                      {/* Top Row: Unified Premium Platform Badge + Subtle Open Arrow */}
+                      {/* Top Row: Unified Premium Service Badge + Subtle Open Arrow */}
                       <Box
                         sx={{
                           position: "relative",
@@ -247,22 +327,18 @@ export default function HomeWork() {
                             px: 1.3,
                             py: 0.55,
                             borderRadius: "9999px",
-                            bgcolor: isMobileApp
+                            bgcolor: badgeMeta.highlight
                               ? "rgba(61, 118, 93, 0.92)"
-                              : "rgba(15, 38, 33, 0.82)",
+                              : "rgba(15, 38, 33, 0.84)",
                             backdropFilter: "blur(12px)",
                             WebkitBackdropFilter: "blur(12px)",
-                            border: isMobileApp
+                            border: badgeMeta.highlight
                               ? "1px solid rgba(216, 229, 213, 0.42)"
                               : "1px solid rgba(255, 255, 255, 0.2)",
                             boxShadow: "0 4px 14px rgba(0, 0, 0, 0.18)",
                           }}
                         >
-                          {isMobileApp ? (
-                            <SmartphoneRoundedIcon sx={{ fontSize: 13, color: "#D8E5D5" }} />
-                          ) : (
-                            <LanguageRoundedIcon sx={{ fontSize: 13, color: "#7DD3A8" }} />
-                          )}
+                          {badgeMeta.icon}
                           <Typography
                             sx={{
                               color: "#FFFFFF",
@@ -273,7 +349,7 @@ export default function HomeWork() {
                               lineHeight: 1,
                             }}
                           >
-                            {isMobileApp ? "Mobile App" : "Website"}
+                            {badgeMeta.label}
                           </Typography>
                           <Box
                             sx={{

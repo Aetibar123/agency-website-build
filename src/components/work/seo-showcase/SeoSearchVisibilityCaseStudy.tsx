@@ -7,6 +7,13 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { WorkProject } from "../../../data/workData";
+import {
+  ProjectScrollProgress,
+  ProjectHeroEntrance,
+  ProjectScrollReveal,
+  ProjectAnimatedFrame,
+  ProjectHoverCard,
+} from "../ProjectMotion";
 
 interface Props {
   project: WorkProject;
@@ -70,34 +77,13 @@ function FramedVisual({
   priority?: boolean;
 }) {
   return (
-    <Box
-      sx={{
-        bgcolor: "#FFFFFF",
-        p: { xs: 1, sm: 1.5 },
-        borderRadius: { xs: "16px", md: "22px" },
-        border: "1px solid rgba(24, 61, 53, 0.1)",
-        boxShadow: "0 16px 40px -16px rgba(24, 61, 53, 0.1)",
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          borderRadius: { xs: "12px", md: "16px" },
-          overflow: "hidden",
-          bgcolor: "#F7F7F2",
-        }}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          priority={priority}
-          sizes="(max-width: 1200px) 100vw, 1400px"
-          style={{ width: "100%", height: "auto", display: "block" }}
-        />
-      </Box>
-    </Box>
+    <ProjectAnimatedFrame
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      priority={priority}
+    />
   );
 }
 
@@ -111,43 +97,45 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <Box sx={{ maxWidth: 820, mb: { xs: 3.5, md: 4.5 } }}>
-      <Typography
-        sx={{
-          fontSize: "0.78rem",
-          fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          color: "#3D765D",
-          mb: 1,
-        }}
-      >
-        {eyebrow}
-      </Typography>
-      <Typography
-        variant="h2"
-        sx={{
-          fontFamily: '"DM Serif Display", serif',
-          fontSize: { xs: "1.75rem", sm: "2.2rem", md: "2.55rem" },
-          fontWeight: 400,
-          color: "#183D35",
-          lineHeight: 1.15,
-          letterSpacing: "-0.02em",
-          mb: 1.5,
-        }}
-      >
-        {title}
-      </Typography>
-      <Typography
-        sx={{
-          fontSize: { xs: "0.98rem", md: "1.06rem" },
-          lineHeight: 1.68,
-          color: "#52525B",
-        }}
-      >
-        {description}
-      </Typography>
-    </Box>
+    <ProjectScrollReveal>
+      <Box sx={{ maxWidth: 820, mb: { xs: 3.5, md: 4.5 } }}>
+        <Typography
+          sx={{
+            fontSize: "0.78rem",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "#3D765D",
+            mb: 1,
+          }}
+        >
+          {eyebrow}
+        </Typography>
+        <Typography
+          variant="h2"
+          sx={{
+            fontFamily: '"DM Serif Display", serif',
+            fontSize: { xs: "1.75rem", sm: "2.2rem", md: "2.55rem" },
+            fontWeight: 400,
+            color: "#183D35",
+            lineHeight: 1.15,
+            letterSpacing: "-0.02em",
+            mb: 1.5,
+          }}
+        >
+          {title}
+        </Typography>
+        <Typography
+          sx={{
+            fontSize: { xs: "0.98rem", md: "1.06rem" },
+            lineHeight: 1.68,
+            color: "#52525B",
+          }}
+        >
+          {description}
+        </Typography>
+      </Box>
+    </ProjectScrollReveal>
   );
 }
 
@@ -163,6 +151,7 @@ export default function SeoSearchVisibilityCaseStudy({ project }: Props) {
         overflowX: "hidden",
       }}
     >
+      <ProjectScrollProgress />
       {/* ===================================================================== */}
       {/* SECTION 1: PROJECT OVERVIEW + FEATURED WEBSITE SEO AUDIT (A)          */}
       {/* ===================================================================== */}
@@ -176,148 +165,171 @@ export default function SeoSearchVisibilityCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              mb: 3,
-              flexWrap: "wrap",
-            }}
-          >
-            <Link href="/work" style={{ textDecoration: "none" }}>
+          <ProjectHeroEntrance>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1.5,
+                mb: 3,
+                flexWrap: "wrap",
+              }}
+            >
+              <Link href="/work" style={{ textDecoration: "none" }}>
+                <Box
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.8,
+                    color: "#3D765D",
+                    fontSize: "0.88rem",
+                    fontWeight: 600,
+                    "&:hover": { color: "#183D35" },
+                  }}
+                >
+                  <ArrowBackIcon sx={{ fontSize: 16 }} />
+                  Back to All Work
+                </Box>
+              </Link>
+              <Typography sx={{ color: "#A1A1AA", fontSize: "0.85rem" }}>
+                /
+              </Typography>
+              <Typography
+                sx={{ color: "#52525B", fontSize: "0.85rem", fontWeight: 500 }}
+              >
+                SEO
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                maxWidth: 940,
+                textAlign: "left",
+                mb: { xs: 4, md: 5 },
+              }}
+            >
               <Box
                 sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 0.8,
-                  color: "#3D765D",
-                  fontSize: "0.88rem",
-                  fontWeight: 600,
-                  "&:hover": { color: "#183D35" },
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.2,
+                  mb: 2.5,
                 }}
               >
-                <ArrowBackIcon sx={{ fontSize: 16 }} />
-                Back to All Work
-              </Box>
-            </Link>
-            <Typography sx={{ color: "#A1A1AA", fontSize: "0.85rem" }}>
-              /
-            </Typography>
-            <Typography
-              sx={{ color: "#52525B", fontSize: "0.85rem", fontWeight: 500 }}
-            >
-              SEO
-            </Typography>
-          </Box>
-
-          <Box sx={{ maxWidth: 940, mb: { xs: 4, md: 5 } }}>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.2, mb: 2.5 }}>
-              <Chip
-                label="Self-Initiated Concept Project"
-                size="small"
-                sx={{
-                  bgcolor: "#D8E5D5",
-                  color: "#183D35",
-                  fontWeight: 700,
-                  fontSize: "0.75rem",
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(61, 118, 93, 0.25)",
-                }}
-              />
-              <Chip
-                label="SEO"
-                size="small"
-                sx={{
-                  bgcolor: "#FFFFFF",
-                  color: "#183D35",
-                  fontWeight: 600,
-                  fontSize: "0.75rem",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(24, 61, 53, 0.14)",
-                }}
-              />
-            </Box>
-
-            <Typography
-              variant="h1"
-              sx={{
-                fontFamily: '"DM Serif Display", serif',
-                fontSize: {
-                  xs: "2rem",
-                  sm: "2.65rem",
-                  md: "3.2rem",
-                  lg: "3.45rem",
-                },
-                fontWeight: 400,
-                color: "#183D35",
-                lineHeight: { xs: 1.18, md: 1.12 },
-                letterSpacing: "-0.025em",
-                textWrap: "balance",
-                mb: 2,
-              }}
-            >
-              {project.title}
-            </Typography>
-
-            <Typography
-              sx={{
-                fontSize: { xs: "1.02rem", sm: "1.14rem" },
-                lineHeight: 1.7,
-                color: "#52525B",
-                maxWidth: 780,
-                mb: 3.5,
-              }}
-            >
-              Aetibar works on improving website structure, search visibility,
-              content relevance, and technical SEO so businesses become easier
-              to discover through search engines. Every report, comparison, and
-              dashboard below is an illustrative concept deliverable—not a real
-              client account or live search export.
-            </Typography>
-
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.8 }}>
-              <Link href="#seo-deliverables" style={{ textDecoration: "none" }}>
-                <Button
-                  variant="contained"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                <Chip
+                  label="Self-Initiated Concept Project"
+                  size="small"
                   sx={{
-                    bgcolor: "#183D35",
-                    color: "#FFFFFF",
-                    borderRadius: "9999px",
-                    px: 3.5,
-                    py: 1.25,
-                    fontSize: "0.95rem",
-                    fontWeight: 700,
-                    "&:hover": { bgcolor: "#3D765D" },
-                  }}
-                >
-                  Browse SEO Deliverables
-                </Button>
-              </Link>
-
-              <Link href="#deliverables-scope" style={{ textDecoration: "none" }}>
-                <Button
-                  variant="outlined"
-                  sx={{
+                    bgcolor: "#D8E5D5",
                     color: "#183D35",
-                    borderColor: "rgba(24, 61, 53, 0.24)",
-                    bgcolor: "#FFFFFF",
+                    fontWeight: 700,
+                    fontSize: "0.75rem",
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
                     borderRadius: "9999px",
-                    px: 3,
-                    py: 1.25,
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
-                    "&:hover": { borderColor: "#3D765D", bgcolor: "#FFFFFF" },
+                    border: "1px solid rgba(61, 118, 93, 0.25)",
                   }}
-                >
-                  What Aetibar Can Deliver
-                </Button>
-              </Link>
+                />
+                <Chip
+                  label="SEO"
+                  size="small"
+                  sx={{
+                    bgcolor: "#FFFFFF",
+                    color: "#183D35",
+                    fontWeight: 600,
+                    fontSize: "0.75rem",
+                    borderRadius: "9999px",
+                    border: "1px solid rgba(24, 61, 53, 0.14)",
+                  }}
+                />
+              </Box>
+
+              <Typography
+                variant="h1"
+                sx={{
+                  fontFamily: '"DM Serif Display", serif',
+                  fontSize: {
+                    xs: "2rem",
+                    sm: "2.65rem",
+                    md: "3.2rem",
+                    lg: "3.45rem",
+                  },
+                  fontWeight: 400,
+                  color: "#183D35",
+                  lineHeight: { xs: 1.18, md: 1.12 },
+                  letterSpacing: "-0.025em",
+                  textWrap: "balance",
+                  mb: 2,
+                }}
+              >
+                {project.title}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontSize: { xs: "1.02rem", sm: "1.14rem" },
+                  lineHeight: 1.7,
+                  color: "#52525B",
+                  maxWidth: 780,
+                  mb: 3.5,
+                }}
+              >
+                Aetibar works on improving website structure, search visibility,
+                content relevance, and technical SEO so businesses become easier
+                to discover through search engines. Every report, comparison, and
+                dashboard below is an illustrative concept deliverable—not a real
+                client account or live search export.
+              </Typography>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.8,
+                }}
+              >
+                <Link href="#seo-deliverables" style={{ textDecoration: "none" }}>
+                  <Button
+                    variant="contained"
+                    endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                    sx={{
+                      bgcolor: "#183D35",
+                      color: "#FFFFFF",
+                      borderRadius: "9999px",
+                      px: 3.5,
+                      py: 1.25,
+                      fontSize: "0.95rem",
+                      fontWeight: 700,
+                      transition: "all 0.25s ease",
+                      "&:hover": { bgcolor: "#3D765D", transform: "translateY(-2px)" },
+                    }}
+                  >
+                    Browse SEO Deliverables
+                  </Button>
+                </Link>
+
+                <Link href="#deliverables-scope" style={{ textDecoration: "none" }}>
+                  <Button
+                    variant="outlined"
+                    sx={{
+                      color: "#183D35",
+                      borderColor: "rgba(24, 61, 53, 0.24)",
+                      bgcolor: "#FFFFFF",
+                      borderRadius: "9999px",
+                      px: 3,
+                      py: 1.25,
+                      fontSize: "0.95rem",
+                      fontWeight: 600,
+                      transition: "all 0.25s ease",
+                      "&:hover": { borderColor: "#3D765D", bgcolor: "#FFFFFF", transform: "translateY(-2px)" },
+                    }}
+                  >
+                    What Aetibar Can Deliver
+                  </Button>
+                </Link>
+              </Box>
             </Box>
-          </Box>
+          </ProjectHeroEntrance>
 
           {/* Deliverable A Preview right under Overview */}
           <FramedVisual
@@ -567,37 +579,44 @@ export default function SeoSearchVisibilityCaseStudy({ project }: Props) {
           />
 
           <Grid container spacing={2.5} sx={{ mb: { xs: 6, md: 8 } }}>
-            {seoDeliverablesScope.map((item) => (
+            {seoDeliverablesScope.map((item, idx) => (
               <Grid key={item.title} size={{ xs: 12, sm: 6, md: 3 }}>
-                <Box
-                  sx={{
-                    height: "100%",
-                    p: 3,
-                    bgcolor: "#FFFFFF",
-                    borderRadius: "16px",
-                    border: "1px solid rgba(24, 61, 53, 0.1)",
-                  }}
-                >
-                  <Typography
+                <ProjectHoverCard delay={(idx % 4) * 0.06}>
+                  <Box
                     sx={{
-                      fontSize: "1.02rem",
-                      fontWeight: 700,
-                      color: "#183D35",
-                      mb: 1,
+                      height: "100%",
+                      p: 3,
+                      bgcolor: "#FFFFFF",
+                      borderRadius: "16px",
+                      border: "1px solid rgba(24, 61, 53, 0.1)",
+                      transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+                      "&:hover": {
+                        borderColor: "rgba(61, 118, 93, 0.35)",
+                        boxShadow: "0 14px 30px -14px rgba(24, 61, 53, 0.15)",
+                      },
                     }}
                   >
-                    {item.title}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "0.88rem",
-                      lineHeight: 1.6,
-                      color: "#52525B",
-                    }}
-                  >
-                    {item.desc}
-                  </Typography>
-                </Box>
+                    <Typography
+                      sx={{
+                        fontSize: "1.02rem",
+                        fontWeight: 700,
+                        color: "#183D35",
+                        mb: 1,
+                      }}
+                    >
+                      {item.title}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: "0.88rem",
+                        lineHeight: 1.6,
+                        color: "#52525B",
+                      }}
+                    >
+                      {item.desc}
+                    </Typography>
+                  </Box>
+                </ProjectHoverCard>
               </Grid>
             ))}
           </Grid>

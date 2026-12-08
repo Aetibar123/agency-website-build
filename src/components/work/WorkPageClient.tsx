@@ -439,16 +439,19 @@ export default function WorkPageClient() {
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "space-between",
-                        transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+                        transition: "all 0.38s cubic-bezier(0.16, 1, 0.3, 1)",
                         "&:hover": {
-                          transform: "translateY(-5px)",
-                          boxShadow: "0 20px 40px -12px rgba(61, 118, 93, 0.16)",
-                          borderColor: "rgba(61, 118, 93, 0.4)",
+                          transform: "translateY(-6px)",
+                          boxShadow: "0 22px 44px -12px rgba(61, 118, 93, 0.2)",
+                          borderColor: "rgba(61, 118, 93, 0.45)",
+                          "& .work-card-img": {
+                            transform: "scale(1.06)",
+                          },
                         },
                       }}
                     >
                       <Box>
-                        {/* Project Preview Image */}
+                        {/* Project Preview Image with Loading Shimmer */}
                         <Box
                           sx={{
                             position: "relative",
@@ -456,14 +459,26 @@ export default function WorkPageClient() {
                             height: 230,
                             bgcolor: "#183D35",
                             overflow: "hidden",
+                            "@keyframes workCardShimmer": {
+                              "0%": { backgroundPosition: "-200% 0" },
+                              "100%": { backgroundPosition: "200% 0" },
+                            },
+                            backgroundImage:
+                              "linear-gradient(90deg, #183D35 25%, #235449 50%, #183D35 75%)",
+                            backgroundSize: "200% 100%",
+                            animation: "workCardShimmer 1.8s infinite linear",
                           }}
                         >
                           <Image
+                            className="work-card-img"
                             src={project.image}
                             alt={project.title}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            style={{ objectFit: "cover" }}
+                            style={{
+                              objectFit: "cover",
+                              transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+                            }}
                           />
 
                           {/* Top Badges */}

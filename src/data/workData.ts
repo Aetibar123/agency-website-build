@@ -32,6 +32,7 @@ export interface WorkProject {
   solutionArea: SolutionArea;
   solutionAreaSlug: string;
   image: string;
+  homeImage?: string;
   summary: string;
   timeline: string;
   primaryMetric: string;
@@ -91,10 +92,11 @@ export const workProjects: WorkProject[] = [
     categorySlug: "websites-ecommerce",
     businessType: "Marble and Stone Manufacturing / B2B Export (Concept)",
     industry: "Natural Stone & Architecture Supply",
-    primaryNeed: "Structured stone catalogue, manufacturing visibility, and B2B quotation enquiries",
+    primaryNeed:
+      "Structured stone catalogue, manufacturing visibility, and B2B quotation enquiries",
     image: "/images/portfolio/royal-marble/desktop-collections.png",
     summary:
-      "A B2B website concept for a marble and stone manufacturer, designed to showcase stone collections, manufacturing capabilities and product information while helping business buyers submit quotation enquiries.",
+      "A business website designed to showcase marble and stone collections, present product details, and help potential buyers explore options and send quotation enquiries.",
     timeline: "Concept Prototype",
     primaryMetric: "Concept Build",
     primaryMetricLabel: "Project Format",
@@ -115,19 +117,19 @@ export const workProjects: WorkProject[] = [
     features: [
       {
         title: "Product Catalogue",
-        desc: "Filterable presentation across eight stone material families including Italian Marble, Indian Marble, Granite, Onyx, and Quartz.",
+        desc: "A filterable product catalogue organizing eight stone categories, including Italian Marble, Indian Marble, Granite, Onyx, and Quartz, helping buyers find relevant materials easily.",
       },
       {
         title: "Product Presentation",
-        desc: "High-contrast stone imagery paired with origin tags, finish options, and recommended project uses.",
+        desc: "Stone imagery presented with origin information, available surface finishes, and recommended applications to help buyers evaluate materials.",
       },
       {
         title: "Manufacturing & Quality Sections",
-        desc: "Stage-by-stage processing timeline illustrating quarry selection, cutting, resin treatment, and polishing.",
+        desc: "A visual timeline showing manufacturing stages, from quarry selection and cutting to resin treatment and polishing.",
       },
       {
         title: "Quotation Enquiry",
-        desc: "Frontend enquiry form on /contact with material pre-selection via URL query parameters.",
+        desc: "A contact enquiry form with automatic material pre-selection through product-specific enquiry links, making it easier for buyers to enquire about selected materials.",
       },
     ],
     workflowSteps: [
@@ -173,7 +175,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Web Development",
       href: "/services/web-development-company-in-udaipur",
-      description: "Custom B2B websites and product catalogues built around your materials, buyers, and enquiry workflows.",
+      description:
+        "Custom B2B websites and product catalogues built around your materials, buyers, and enquiry workflows.",
     },
   },
 
@@ -189,7 +192,8 @@ export const workProjects: WorkProject[] = [
     categorySlug: "websites-ecommerce",
     businessType: "Luxury Real Estate Platform (Concept)",
     industry: "Residential Real Estate",
-    primaryNeed: "Refined property discovery, multi-criteria filtering, and enquiry capture",
+    primaryNeed:
+      "Refined property discovery, multi-criteria filtering, and enquiry capture",
     image: "/images/portfolio/auren/desktop-home.png",
     summary:
       "A luxury real estate website concept designed to help users explore premium properties, compare listings and enquire about residences through a refined browsing experience.",
@@ -273,7 +277,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Web Development",
       href: "/services/web-development-company-in-udaipur",
-      description: "Custom business websites and interactive web platforms designed around your services, customers, and business requirements.",
+      description:
+        "Custom business websites and interactive web platforms designed around your services, customers, and business requirements.",
     },
   },
 
@@ -289,7 +294,8 @@ export const workProjects: WorkProject[] = [
     categorySlug: "websites-ecommerce",
     businessType: "Luxury Retail & E-commerce Storefront (Concept)",
     industry: "Luxury Consumer Retail",
-    primaryNeed: "Curated product discovery, category browsing, and frontend shopping cart experience",
+    primaryNeed:
+      "Curated product discovery, category browsing, and frontend shopping cart experience",
     image: "/images/portfolio/premium-collections/desktop-featured.png",
     summary:
       "A luxury e-commerce storefront concept designed to present curated products through an elegant shopping experience, with organised product collections, featured products and a customer-friendly browsing interface.",
@@ -371,7 +377,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Web Development",
       href: "/services/web-development-company-in-udaipur",
-      description: "Custom e-commerce storefronts and business websites built around your catalog, customers, and business requirements.",
+      description:
+        "Custom e-commerce storefronts and business websites built around your catalog, customers, and business requirements.",
     },
   },
 
@@ -387,7 +394,8 @@ export const workProjects: WorkProject[] = [
     categorySlug: "mobile-apps",
     businessType: "Fitness & Performance Nutrition Storefront (Concept)",
     industry: "Fitness, Gym & Sports Nutrition",
-    primaryNeed: "Mobile-friendly gym showcase, supplement discovery, and sample shopping flow",
+    primaryNeed:
+      "Mobile-friendly gym showcase, supplement discovery, and sample shopping flow",
     image: "/images/portfolio/ironvault/mobile-hero.png",
     summary:
       "A fitness and nutrition platform concept combining gym information, performance supplements and product discovery in a mobile-friendly shopping experience.",
@@ -453,13 +461,7 @@ export const workProjects: WorkProject[] = [
       "Covers homepage hero, navigation drawer, supplement catalogue, product detail page, gym info, story, and shopping bag.",
       "Explicitly framed as a Mobile App Development concept based on responsive web screens.",
     ],
-    technology: [
-      "React",
-      "Tailwind CSS",
-      "Vite",
-      "Space Grotesk",
-      "Lovable",
-    ],
+    technology: ["React", "Tailwind CSS", "Vite", "Space Grotesk", "Lovable"],
     outcome: [
       "Demonstrates a cohesive mobile-friendly fitness and supplement discovery flow using verified prototype captures.",
       "Highlights visual storytelling, nutrition merchandising, and gym positioning in one concept.",
@@ -468,7 +470,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Mobile App Development",
       href: "/services/mobile-app-development-company-in-udaipur",
-      description: "Custom mobile applications and mobile-first product experiences built around your customers and brand.",
+      description:
+        "Custom mobile applications and mobile-first product experiences built around your customers and brand.",
     },
   },
 
@@ -484,7 +487,8 @@ export const workProjects: WorkProject[] = [
     categorySlug: "paid-advertising",
     businessType: "Premium Furniture & Home Decor Brand (Concept)",
     industry: "Luxury Furniture & Interior Living",
-    primaryNeed: "Full-funnel awareness, search intent capture, and retargeting strategy",
+    primaryNeed:
+      "Full-funnel awareness, search intent capture, and retargeting strategy",
     image: "/images/portfolio/oak-haven/oak-haven-cover.png",
     summary:
       "A conceptual advertising campaign combining Meta and Google Ads strategies to promote a premium furniture brand.",
@@ -565,7 +569,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Paid Advertising",
       href: "/services/performance-marketing-company-in-udaipur",
-      description: "Data-driven Meta Ads and Google Search campaigns designed around audience intent, creatives, and measurable leads.",
+      description:
+        "Data-driven Meta Ads and Google Search campaigns designed around audience intent, creatives, and measurable leads.",
     },
   },
 
@@ -581,8 +586,10 @@ export const workProjects: WorkProject[] = [
     categorySlug: "paid-advertising",
     businessType: "Multi-Industry Advertising Creative Showcase (Concept)",
     industry: "E-Commerce, Real Estate, Education & Local Business",
-    primaryNeed: "Visual ad creative concepts, placement adaptations, and campaign execution showcase",
+    primaryNeed:
+      "Visual ad creative concepts, placement adaptations, and campaign execution showcase",
     image: "/images/portfolio/paid-ads-showcase/visual-1-main-showcase.png",
+    homeImage: "/images/portfolio/paid-ads-showcase/card-portrait.png",
     summary:
       "A look at the advertising creatives and campaign experiences Aetibar can create to help businesses reach the right audience across Meta and Google placements.",
     timeline: "Creative Concept Showcase",
@@ -662,7 +669,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Paid Advertising",
       href: "/services/performance-marketing-company-in-udaipur",
-      description: "Custom ad creatives, Meta & Google campaign setup, retargeting, and performance reporting built for your business.",
+      description:
+        "Custom ad creatives, Meta & Google campaign setup, retargeting, and performance reporting built for your business.",
     },
   },
 
@@ -678,8 +686,11 @@ export const workProjects: WorkProject[] = [
     categorySlug: "seo",
     businessType: "Multi-Deliverable Search Optimization Showcase (Concept)",
     industry: "Search Engine Optimization & Technical Architecture",
-    primaryNeed: "Structured website audits, on-page/technical optimization, keyword mapping, local SEO & reporting",
-    image: "/images/portfolio/seo-showcase/visual-7-seo-reporting-dashboard.png",
+    primaryNeed:
+      "Structured website audits, on-page/technical optimization, keyword mapping, local SEO & reporting",
+    image:
+      "/images/portfolio/seo-showcase/visual-7-seo-reporting-dashboard.png",
+    homeImage: "/images/portfolio/seo-showcase/card-portrait.png",
     summary:
       "A practical showcase of Aetibar's SEO capabilities—covering website audits, before-and-after on-page optimization, technical checks, local SEO, keyword research, and sample analytics reporting.",
     timeline: "SEO Deliverables Concept",
@@ -759,7 +770,8 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "SEO Services",
       href: "/services/seo-service-in-udaipur",
-      description: "Structured website SEO audits, technical fixes, local search visibility, and intent-led content optimization.",
+      description:
+        "Structured website SEO audits, technical fixes, local search visibility, and intent-led content optimization.",
     },
   },
 
@@ -773,10 +785,13 @@ export const workProjects: WorkProject[] = [
     solutionAreaSlug: "customer-systems",
     category: "Social Media Marketing",
     categorySlug: "social-media-marketing",
-    businessType: "Multi-Industry Social Content & Page Presence Showcase (Concept)",
+    businessType:
+      "Multi-Industry Social Content & Page Presence Showcase (Concept)",
     industry: "Skincare, Architecture, Hospitality, Real Estate & Fitness",
-    primaryNeed: "Cohesive social feeds, multi-slide carousels, reel storyboards, profile optimization & content calendars",
+    primaryNeed:
+      "Cohesive social feeds, multi-slide carousels, reel storyboards, profile optimization & content calendars",
     image: "/images/portfolio/smm-showcase/visual-1-main-showcase.png",
+    homeImage: "/images/portfolio/smm-showcase/card-portrait.png",
     summary:
       "A visual showcase demonstrating how Aetibar helps businesses build consistent social media presences through post design, multi-slide carousels, reel concepts, profile optimization, and monthly content calendars.",
     timeline: "Creative Content Concept",
@@ -856,7 +871,209 @@ export const workProjects: WorkProject[] = [
     relatedService: {
       title: "Social Media Marketing",
       href: "/services/social-media-marketing-service-in-udaipur",
-      description: "Consistent social media strategy, custom creatives, reels planning, profile optimization, and monthly content calendars.",
+      description:
+        "Consistent social media strategy, custom creatives, reels planning, profile optimization, and monthly content calendars.",
+    },
+  },
+
+  // 9. SOCIAL MEDIA MANAGEMENT – MONTHLY BRAND CAMPAIGN
+  {
+    slug: "social-media-management-monthly-campaign",
+    title: "Social Media Management – Monthly Brand Campaign",
+    clientType: "Social Media Management — Self-Initiated Concept",
+    projectType: "Self-Initiated Concept Project",
+    solutionArea: "Customer & Lead Systems",
+    solutionAreaSlug: "customer-systems",
+    category: "Social Media Marketing",
+    categorySlug: "social-media-marketing",
+    businessType:
+      "Artisan Cafe & Bakery Monthly Retainer Concept (Fictional Brand)",
+    industry: "Specialty Hospitality & Artisan Bakehouse",
+    primaryNeed:
+      "End-to-end 30-day calendar planning, feed/story/reel production, community replies & monthly reporting",
+    image: "/images/portfolio/smm-monthly/visual-04-coordinated-feed-grid.png",
+    summary:
+      "A complete one-month Instagram management concept for fictional bakery Malt & Crumb Bakehouse—showing 30-day content planning, coordinated feeds, story sequences, reels scripts, inbox replies, and monthly reporting.",
+    timeline: "30-Day Retainer Concept",
+    primaryMetric: "Concept Campaign",
+    primaryMetricLabel: "Project Format",
+    context:
+      "A self-initiated concept project demonstrating how Aetibar manages a business's ongoing monthly social presence from strategy, 30-day calendar preparation, creative design, and scheduled publishing to comment moderation and reporting.",
+    aboutBusiness:
+      "Fictional specialty sourdough bakery and pour-over cafe (Malt & Crumb Bakehouse) styled with its own warm roasted-espresso, terracotta crust, wheat gold, and oat cream visual system.",
+    challenge: [
+      "Hospitality brands need far more than isolated one-off graphics—they need cohesive month-long storytelling balancing daily menu items, seasonal launches, atmosphere, and regular table prompts.",
+      "Without a documented 30-day plan and approval cycle, posting becomes irregular and customer DM questions around opening hours or pre-orders go unanswered.",
+      "Monthly reports should translate reach, impressions, saves, and profile visits into clear editorial decisions for next month.",
+    ],
+    approach: [
+      "Created an independent visual identity and voice guide for Malt & Crumb Bakehouse paired with a tightened Instagram profile foundation.",
+      "Planned a 30-day publishing calendar spanning product highlights, menu drops, BTS craft, courtyard atmosphere, educational carousels, polls, and weekday pairing offers.",
+      "Paired a 9-tile coordinated feed grid, 5-screen Story sequences, 3 Reel script storyboards, sample community DM/comment replies, and an illustrative monthly review.",
+    ],
+    features: [
+      {
+        title: "30-Day Multi-Format Calendar",
+        desc: "Distinguishes planned schedule items across Feed, Carousels, Stories, and Reels with creative direction per post.",
+      },
+      {
+        title: "Coordinated Feed, Stories & Reels",
+        desc: "Balanced 9-post visual grid, interactive Story polls and Q&A chains, and 3 pre-production Reel scripts.",
+      },
+      {
+        title: "Community & Inbox Moderation",
+        desc: "Mock customer enquiry replies handling sourdough pre-orders, morning opening hours, allergens, and guest compliments.",
+      },
+      {
+        title: "7-Step Retainer Workflow & Reporting",
+        desc: "Monthly planning through approval, publishing, community care, and illustrative visibility reporting.",
+      },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Planning & 30-Day Calendar",
+        desc: "Align monthly menu highlights, seasonal events, and creative themes prior to production.",
+      },
+      {
+        step: "02",
+        title: "Design, Storyboards & Approval",
+        desc: "Produce cohesive feed creatives, Story sequences, and Reel plans for client review.",
+      },
+      {
+        step: "03",
+        title: "Scheduling & Community Care",
+        desc: "Publish on schedule and handle routine menu, hours, and booking enquiries in comments and DMs.",
+      },
+      {
+        step: "04",
+        title: "Monthly Performance Review",
+        desc: "Summarize visibility, interactions, and top-performing topics cleanly with honest metrics.",
+      },
+    ],
+    solution: [
+      "Ten cohesive visual deliverables spanning brand identity, profile setup, 30-day calendar, grid, Stories, Reels, inbox moderation, and monthly report.",
+      "Clearly labels all counts, package cadences, and reporting metrics as illustrative concept demonstrations.",
+      "Demonstrates ongoing end-to-end social management alongside Aetibar's Creative & Brand Presence showcase.",
+    ],
+    technology: [
+      "30-Day Content Calendar",
+      "Instagram Feed & Stories",
+      "Reels Storyboarding",
+      "Community Moderation",
+      "Monthly Reporting Mockups",
+    ],
+    outcome: [
+      "Shows prospective business owners exactly how Aetibar runs recurring monthly social media management.",
+      "Separates day-to-day campaign operations cleanly from design-only portfolios.",
+      "Expands the Social Media Marketing category alongside the existing showcase without modifying homepage cards.",
+    ],
+    relatedService: {
+      title: "Social Media Marketing",
+      href: "/services/social-media-marketing-service-in-udaipur",
+      description:
+        "Full-service monthly social media planning, content calendars, reels storyboarding, community support, and reporting.",
+    },
+  },
+
+  // 10. AI LEAD MANAGEMENT & FOLLOW-UP AUTOMATION
+  {
+    slug: "ai-lead-management-automation",
+    title: "AI Lead Management & Follow-Up Automation",
+    clientType: "AI Automation — Self-Initiated Concept",
+    projectType: "Self-Initiated Concept Project",
+    solutionArea: "AI & Automation",
+    solutionAreaSlug: "ai-automation",
+    category: "AI Automation",
+    categorySlug: "ai-automation",
+    businessType:
+      "Service-Business Intake, Triage & Follow-Up System (Concept)",
+    industry: "Agencies, Real Estate, Clinics & Advisory Firms",
+    primaryNeed:
+      "Automated lead capture, AI enquiry parsing, follow-up draft preparation, reminders & central dashboard",
+    image: "/images/portfolio/ai-lead-automation/visual-1-main-dashboard.png",
+    homeImage: "/images/portfolio/ai-lead-automation/card-portrait.png",
+    summary:
+      "An interactive SaaS workflow concept demonstrating how Aetibar helps service businesses capture enquiries, extract requirements with AI, organize leads, prepare follow-up drafts, and surface priority notifications.",
+    timeline: "Interactive SaaS Concept",
+    primaryMetric: "Concept System",
+    primaryMetricLabel: "Project Format",
+    context:
+      "A self-initiated concept project demonstrating practical business workflow automation—connecting website enquiry capture, simulated AI requirement parsing, central pipeline filtering, follow-up draft sequencing, and owner notifications without claiming real integrations or sales numbers.",
+    aboutBusiness:
+      "Designed for service-based teams such as agencies, real estate firms, dental/medical clinics, and consultants managing incoming multi-channel enquiries.",
+    challenge: [
+      "Service teams often track enquiries across disconnected contact forms, spreadsheets, and email threads where requirements get skimmed too quickly.",
+      "Delayed acknowledgements or forgotten 48-hour follow-ups cause warm prospects to move on before a consultation is even scheduled.",
+      "Unstructured enquiry paragraphs take manual reading time before staff can prioritize high-urgency requests.",
+    ],
+    approach: [
+      "Built an interactive prototype SaaS dashboard featuring pipeline KPIs, filterable lead queues, and live status controls.",
+      "Demonstrated AI enquiry parsing using predefined examples separating verified customer input from simulated AI-suggested summaries and actions.",
+      "Mapped a transparent 8-stage workflow diagram and simulated 4-step follow-up draft templates alongside a live prototype Notification Center.",
+    ],
+    features: [
+      {
+        title: "Central Lead Dashboard & Filtering",
+        desc: "Live KPI overview plus filter controls across Status, Priority, Service Category, and clickable lead inspectors.",
+      },
+      {
+        title: "AI Enquiry Parsing & Categorization",
+        desc: "Clearly separates verified form inputs from simulated AI-detected intent, service tags, urgency, and suggested actions.",
+      },
+      {
+        title: "Contextual Follow-Up Draft Sequences",
+        desc: "Shows Initial Acknowledgement, 48h No-Response Check-In, Details Request, and Consultation Reminder templates.",
+      },
+      {
+        title: "Notification Center & 8-Step Pipeline",
+        desc: "Visualizes new lead alerts, high-priority flags, status change logs, and non-technical system workflow steps.",
+      },
+    ],
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Enquiry Capture & AI Analysis",
+        desc: "Capture raw form details, parse customer intent, and assign service & urgency categories.",
+      },
+      {
+        step: "02",
+        title: "Database Storage & Notification",
+        desc: "Store full enquiry details cleanly and alert the team immediately on high-priority requests.",
+      },
+      {
+        step: "03",
+        title: "Follow-Up Draft Preparation",
+        desc: "Generate context-specific acknowledgements and detail requests tailored to the enquiry.",
+      },
+      {
+        step: "04",
+        title: "Reminder & Status Tracking",
+        desc: "Schedule 48-hour no-response reminders and update pipeline status inside one workspace.",
+      },
+    ],
+    solution: [
+      "Working interactive React SaaS prototype using mock data with zero fake external WhatsApp, Gmail, or AI API claims.",
+      "Visual system workflow diagram explaining end-to-end lead handling clearly for non-technical owners.",
+      "Transparent separation of functional UI state vs simulated AI/messaging outputs.",
+    ],
+    technology: [
+      "Next.js Interactive Prototype",
+      "Workflow Automation Architecture",
+      "AI Enquiry Triage",
+      "Follow-Up Scheduling Logic",
+      "Centralized Lead Pipeline",
+    ],
+    outcome: [
+      "Gives service businesses an interactive hands-on view of how Aetibar designs practical AI workflow systems.",
+      "Fulfills the AI Automation category showcase cleanly inside Aetibar's portfolio.",
+      "Maintains strict honesty with fictional leads and zero fabricated client hours or conversion rates.",
+    ],
+    relatedService: {
+      title: "AI & Workflow Automation",
+      href: "/services/ai-automation-company-in-udaipur",
+      description:
+        "Custom intake workflows, CRM syncing, enquiry categorization, and automated follow-up systems built around your tools.",
     },
   },
 ];
@@ -870,4 +1087,6 @@ export const getWorkProjectsByArea = (areaSlug: string) =>
   workProjects.filter((p) => p.solutionAreaSlug === areaSlug);
 
 export const getWorkProjectsByCategory = (category: string) =>
-  workProjects.filter((p) => p.category === category || p.categorySlug === category);
+  workProjects.filter(
+    (p) => p.category === category || p.categorySlug === category,
+  );

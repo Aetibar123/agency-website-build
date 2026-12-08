@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,9 +14,16 @@ import {
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { motion } from "framer-motion";
 import { WorkProject } from "../../../data/workData";
+import { ProjectDetailsSection } from "../ProjectDetailsSection";
+import {
+  ProjectScrollProgress,
+  ProjectHoverCard,
+  useAutoPreviewTabs,
+  PreviewAutoSwitchBadge,
+  ProjectTabTransition,
+} from "../ProjectMotion";
 
 interface Props {
   project: WorkProject;
@@ -160,6 +167,8 @@ const previewTabs = [
   },
 ] as const;
 
+const previewTabIds = previewTabs.map((t) => t.id);
+
 const implementedFeatures = [
   {
     num: "01",
@@ -260,8 +269,8 @@ const implementedFeatures = [
 ];
 
 export default function PremiumCollectionsCaseStudy({ project }: Props) {
-  const [activeTab, setActiveTab] =
-    useState<(typeof previewTabs)[number]["id"]>("hero-categories");
+  const { activeTab, isPinned, isHovered, selectTab, resumeAuto, hoverProps } =
+    useAutoPreviewTabs(previewTabIds, 3500);
 
   const currentTab =
     previewTabs.find((t) => t.id === activeTab) || previewTabs[0];
@@ -284,6 +293,7 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
+          <ProjectScrollProgress />
           {/* Breadcrumb */}
           <Box
             sx={{
@@ -321,8 +331,20 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Box sx={{ maxWidth: 960, mb: { xs: 4, md: 5 } }}>
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.2, mb: 2.5 }}>
+            <Box
+              sx={{
+                maxWidth: 960,
+                mb: { xs: 4, md: 5 },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.2,
+                  mb: 2.5,
+                }}
+              >
                 <Chip
                   label="Self-Initiated Concept Project"
                   size="small"
@@ -391,7 +413,13 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
                 <strong>Concept Objective:</strong> Explore how a premium retail brand can organize multi-category products, highlight curated selections, and provide a clean online browsing and shopping interface.
               </Typography>
 
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.8 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.8,
+                }}
+              >
                 <a
                   href={LIVE_DEMO_URL}
                   target="_blank"
@@ -487,74 +515,77 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
-          <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: "flex-start" }}>
-            <Grid size={{ xs: 12, md: 5 }}>
-              <Typography
-                sx={{
-                  fontSize: "0.78rem",
-                  fontWeight: 700,
-                  color: "#3D765D",
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  mb: 1.5,
-                }}
-              >
-                Conceptual Requirements
-              </Typography>
-              <Typography
-                variant="h2"
-                sx={{
-                  fontFamily: '"DM Serif Display", serif',
-                  fontSize: { xs: "1.85rem", sm: "2.35rem", md: "2.65rem" },
-                  fontWeight: 400,
-                  color: "#183D35",
-                  lineHeight: 1.2,
-                  letterSpacing: "-0.02em",
-                  mb: 2,
-                }}
-              >
-                Intended Storefront Requirements
-              </Typography>
-              <Typography sx={{ fontSize: "1rem", color: "#52525B", lineHeight: 1.7 }}>
-                These goals outline the conceptual requirements of a luxury e-commerce storefront—not an actual client brief or live commercial deployment.
-              </Typography>
-            </Grid>
+          <Box sx={{ maxWidth: 820, mb: { xs: 4, md: 5 } }}>
+            <Typography
+              sx={{
+                fontSize: "0.78rem",
+                fontWeight: 700,
+                color: "#3D765D",
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                mb: 1.2,
+              }}
+            >
+              Conceptual Requirements
+            </Typography>
+            <Typography
+              variant="h2"
+              sx={{
+                fontFamily: '"DM Serif Display", serif',
+                fontSize: { xs: "1.85rem", sm: "2.35rem", md: "2.65rem" },
+                fontWeight: 400,
+                color: "#183D35",
+                lineHeight: 1.2,
+                letterSpacing: "-0.02em",
+                mb: 1.5,
+              }}
+            >
+              Intended Storefront Requirements
+            </Typography>
+            <Typography sx={{ fontSize: "1rem", color: "#52525B", lineHeight: 1.7 }}>
+              These goals outline the conceptual requirements of a luxury e-commerce storefront—not an actual client brief or live commercial deployment.
+            </Typography>
+          </Box>
 
-            <Grid size={{ xs: 12, md: 7 }}>
-              <Grid container spacing={2}>
-                {conceptualRequirements.map((req) => (
-                  <Grid size={{ xs: 12, sm: 6 }} key={req.num}>
-                    <Box
+          <Grid container spacing={2.5}>
+            {conceptualRequirements.map((req, idx) => (
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={req.num}>
+                <ProjectHoverCard delay={(idx % 3) * 0.06}>
+                  <Box
+                    sx={{
+                      p: 2.8,
+                      borderRadius: "16px",
+                      bgcolor: "#F7F7F2",
+                      border: "1px solid rgba(24, 61, 53, 0.08)",
+                      height: "100%",
+                      transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+                      "&:hover": {
+                        borderColor: "rgba(61, 118, 93, 0.35)",
+                        boxShadow: "0 14px 30px -14px rgba(24, 61, 53, 0.14)",
+                      },
+                    }}
+                  >
+                    <Typography
                       sx={{
-                        p: 2.6,
-                        borderRadius: "16px",
-                        bgcolor: "#F7F7F2",
-                        border: "1px solid rgba(24, 61, 53, 0.08)",
-                        height: "100%",
+                        fontFamily: "monospace",
+                        fontSize: "0.8rem",
+                        fontWeight: 700,
+                        color: "#3D765D",
+                        mb: 0.8,
                       }}
                     >
-                      <Typography
-                        sx={{
-                          fontFamily: "monospace",
-                          fontSize: "0.8rem",
-                          fontWeight: 700,
-                          color: "#3D765D",
-                          mb: 0.8,
-                        }}
-                      >
-                        {req.num}
-                      </Typography>
-                      <Typography sx={{ fontSize: "1rem", fontWeight: 700, color: "#183D35", mb: 0.5 }}>
-                        {req.title}
-                      </Typography>
-                      <Typography sx={{ fontSize: "0.9rem", color: "#52525B", lineHeight: 1.6 }}>
-                        {req.desc}
-                      </Typography>
-                    </Box>
-                  </Grid>
-                ))}
+                      {req.num}
+                    </Typography>
+                    <Typography sx={{ fontSize: "1.02rem", fontWeight: 700, color: "#183D35", mb: 0.5 }}>
+                      {req.title}
+                    </Typography>
+                    <Typography sx={{ fontSize: "0.9rem", color: "#52525B", lineHeight: 1.6 }}>
+                      {req.desc}
+                    </Typography>
+                  </Box>
+                </ProjectHoverCard>
               </Grid>
-            </Grid>
+            ))}
           </Grid>
         </Container>
       </Box>
@@ -610,37 +641,45 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
               </Typography>
             </Box>
 
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-              {previewTabs.map((tab) => {
-                const active = tab.id === activeTab;
-                return (
-                  <Button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    variant={active ? "contained" : "outlined"}
-                    size="small"
-                    sx={{
-                      borderRadius: "9999px",
-                      px: 2,
-                      py: 0.75,
-                      fontSize: "0.82rem",
-                      fontWeight: 600,
-                      bgcolor: active ? "#183D35" : "#FFFFFF",
-                      color: active ? "#FFFFFF" : "#183D35",
-                      borderColor: active ? "#183D35" : "rgba(24, 61, 53, 0.16)",
-                      "&:hover": {
+            <Box sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "flex-start", md: "flex-end" }, gap: 1.2 }}>
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                {previewTabs.map((tab) => {
+                  const active = tab.id === activeTab;
+                  return (
+                    <Button
+                      key={tab.id}
+                      onClick={() => selectTab(tab.id)}
+                      variant={active ? "contained" : "outlined"}
+                      size="small"
+                      sx={{
+                        borderRadius: "9999px",
+                        px: 2,
+                        py: 0.75,
+                        fontSize: "0.82rem",
+                        fontWeight: 600,
                         bgcolor: active ? "#183D35" : "#FFFFFF",
-                        borderColor: "#3D765D",
-                      },
-                    }}
-                  >
-                    {tab.label}
-                  </Button>
-                );
-              })}
+                        color: active ? "#FFFFFF" : "#183D35",
+                        borderColor: active ? "#183D35" : "rgba(24, 61, 53, 0.16)",
+                        "&:hover": {
+                          bgcolor: active ? "#183D35" : "#FFFFFF",
+                          borderColor: "#3D765D",
+                        },
+                      }}
+                    >
+                      {tab.label}
+                    </Button>
+                  );
+                })}
+              </Box>
+              <PreviewAutoSwitchBadge
+                isPinned={isPinned}
+                isHovered={isHovered}
+                onResume={resumeAuto}
+              />
             </Box>
           </Box>
 
+          <ProjectTabTransition activeKey={activeTab} hoverProps={hoverProps}>
           {activeTab === "mobile" ? (
             <Grid container spacing={3} sx={{ justifyContent: "center" }}>
               {currentTab.images.map((img) => (
@@ -728,6 +767,7 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
           >
             {currentTab.caption}
           </Typography>
+          </ProjectTabTransition>
 
           {activeTab !== "mobile" && (
             <Box sx={{ mt: 6, pt: 5, borderTop: "1px solid rgba(24, 61, 53, 0.08)" }}>
@@ -983,142 +1023,18 @@ export default function PremiumCollectionsCaseStudy({ project }: Props) {
       {/* ===================================================================== */}
       {/* SECTION 5: PROJECT DETAILS                                            */}
       {/* ===================================================================== */}
-      <Box
-        component="section"
-        sx={{
-          py: { xs: 8, md: 10 },
-          bgcolor: "#F7F7F2",
-          borderBottom: "1px solid rgba(24, 61, 53, 0.08)",
-        }}
-      >
-        <Container maxWidth="xl">
-          <Box sx={{ maxWidth: 760, mb: 4 }}>
-            <Typography
-              sx={{
-                fontSize: "0.78rem",
-                fontWeight: 700,
-                color: "#3D765D",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                mb: 1,
-              }}
-            >
-              Project Details
-            </Typography>
-            <Typography
-              variant="h2"
-              sx={{
-                fontFamily: '"DM Serif Display", serif',
-                fontSize: { xs: "1.75rem", sm: "2.2rem" },
-                fontWeight: 400,
-                color: "#183D35",
-              }}
-            >
-              Verified Prototype Specifications
-            </Typography>
-          </Box>
-
-          <Grid container spacing={2.5}>
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ p: 3, borderRadius: "16px", bgcolor: "#FFFFFF", height: "100%", border: "1px solid rgba(24, 61, 53, 0.08)" }}>
-                <Typography sx={{ fontSize: "0.74rem", fontWeight: 700, color: "#3D765D", textTransform: "uppercase", letterSpacing: "0.05em", mb: 1 }}>
-                  Category &amp; Type
-                </Typography>
-                <Typography sx={{ fontSize: "0.96rem", fontWeight: 700, color: "#183D35", mb: 0.5 }}>
-                  Web Development
-                </Typography>
-                <Typography sx={{ fontSize: "0.88rem", color: "#52525B" }}>
-                  Self-Initiated Concept Project
-                </Typography>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ p: 3, borderRadius: "16px", bgcolor: "#FFFFFF", height: "100%", border: "1px solid rgba(24, 61, 53, 0.08)" }}>
-                <Typography sx={{ fontSize: "0.74rem", fontWeight: 700, color: "#3D765D", textTransform: "uppercase", letterSpacing: "0.05em", mb: 1.2 }}>
-                  Verified Technology Stack
-                </Typography>
-                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8 }}>
-                  {project.technology.map((tech) => (
-                    <Chip
-                      key={tech}
-                      label={tech}
-                      size="small"
-                      sx={{
-                        bgcolor: "#F7F7F2",
-                        color: "#183D35",
-                        fontWeight: 600,
-                        fontSize: "0.75rem",
-                      }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ p: 3, borderRadius: "16px", bgcolor: "#FFFFFF", height: "100%", border: "1px solid rgba(24, 61, 53, 0.08)" }}>
-                <Typography sx={{ fontSize: "0.74rem", fontWeight: 700, color: "#3D765D", textTransform: "uppercase", letterSpacing: "0.05em", mb: 1 }}>
-                  Implementation Scope
-                </Typography>
-                <Stack spacing={0.7}>
-                  {[
-                    "Storefront hero, categories, featured & best sellers",
-                    "12-item /products catalogue & detail pages",
-                    "Frontend /cart, /checkout UI & newsletter form",
-                  ].map((item) => (
-                    <Box key={item} sx={{ display: "flex", alignItems: "flex-start", gap: 0.8 }}>
-                      <CheckCircleOutlineRoundedIcon sx={{ fontSize: 15, color: "#3D765D", mt: 0.3, flexShrink: 0 }} />
-                      <Typography sx={{ fontSize: "0.84rem", color: "#52525B" }}>{item}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Box sx={{ p: 3, borderRadius: "16px", bgcolor: "#FFFFFF", height: "100%", border: "1px solid rgba(24, 61, 53, 0.08)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <Box>
-                  <Typography sx={{ fontSize: "0.74rem", fontWeight: 700, color: "#3D765D", textTransform: "uppercase", letterSpacing: "0.05em", mb: 1 }}>
-                    Live Demo URL
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontSize: "0.84rem",
-                      color: "#52525B",
-                      wordBreak: "break-all",
-                      mb: 2,
-                    }}
-                  >
-                    {LIVE_DEMO_URL}
-                  </Typography>
-                </Box>
-                <a
-                  href={LIVE_DEMO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: "none" }}
-                >
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    endIcon={<OpenInNewOutlinedIcon sx={{ fontSize: 15 }} />}
-                    sx={{
-                      borderColor: "rgba(24, 61, 53, 0.22)",
-                      color: "#183D35",
-                      borderRadius: "9999px",
-                      fontWeight: 600,
-                      "&:hover": { borderColor: "#3D765D", bgcolor: "#F7F7F2" },
-                    }}
-                  >
-                    Open Live Prototype
-                  </Button>
-                </a>
-              </Box>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
+      <ProjectDetailsSection
+        categoryTitle="Web Development"
+        categorySubtitle="Self-Initiated Concept Project"
+        categoryMeta="Luxury Multi-Category Storefront"
+        technologies={project.technology}
+        scopeItems={[
+          "Storefront hero, categories, featured & best sellers",
+          "12-item /products catalogue & detail pages",
+          "Frontend /cart, /checkout UI & newsletter form",
+        ]}
+        demoUrl={LIVE_DEMO_URL}
+      />
 
       {/* ===================================================================== */}
       {/* SECTION 6: RELATED SERVICE & CTA                                      */}

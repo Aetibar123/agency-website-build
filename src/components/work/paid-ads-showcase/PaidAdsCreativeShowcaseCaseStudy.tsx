@@ -15,6 +15,12 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { WorkProject } from "../../../data/workData";
+import {
+  ProjectScrollProgress,
+  ProjectHeroEntrance,
+  ProjectScrollReveal,
+  ProjectHoverCard,
+} from "../ProjectMotion";
 
 interface Props {
   project: WorkProject;
@@ -96,6 +102,7 @@ export default function PaidAdsCreativeShowcaseCaseStudy({ project }: Props) {
         overflowX: "hidden",
       }}
     >
+      <ProjectScrollProgress />
       {/* ===================================================================== */}
       {/* SECTION 1: PROJECT OVERVIEW                                           */}
       {/* ===================================================================== */}
@@ -109,178 +116,209 @@ export default function PaidAdsCreativeShowcaseCaseStudy({ project }: Props) {
         }}
       >
         <Container maxWidth="xl">
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.5,
-              mb: 3,
-              flexWrap: "wrap",
-            }}
-          >
-            <Link href="/work" style={{ textDecoration: "none" }}>
-              <Box
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 0.8,
-                  color: "#3D765D",
-                  fontSize: "0.88rem",
-                  fontWeight: 600,
-                  "&:hover": { color: "#183D35" },
-                }}
-              >
-                <ArrowBackIcon sx={{ fontSize: 16 }} />
-                Back to All Work
-              </Box>
-            </Link>
-            <Typography sx={{ color: "#A1A1AA", fontSize: "0.85rem" }}>
-              /
-            </Typography>
-            <Typography
-              sx={{ color: "#52525B", fontSize: "0.85rem", fontWeight: 500 }}
-            >
-              Paid Advertising
-            </Typography>
-          </Box>
-
-          <Box sx={{ maxWidth: 940, mb: { xs: 4, md: 5 } }}>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.2, mb: 2.5 }}>
-              <Chip
-                label="Self-Initiated Concept Project"
-                size="small"
-                sx={{
-                  bgcolor: "#D8E5D5",
-                  color: "#183D35",
-                  fontWeight: 700,
-                  fontSize: "0.75rem",
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(61, 118, 93, 0.25)",
-                }}
-              />
-              <Chip
-                label="Paid Advertising"
-                size="small"
-                sx={{
-                  bgcolor: "#FFFFFF",
-                  color: "#183D35",
-                  fontWeight: 600,
-                  fontSize: "0.75rem",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(24, 61, 53, 0.14)",
-                }}
-              />
-            </Box>
-
-            <Typography
-              variant="h1"
-              sx={{
-                fontFamily: '"DM Serif Display", serif',
-                fontSize: {
-                  xs: "2rem",
-                  sm: "2.65rem",
-                  md: "3.2rem",
-                  lg: "3.45rem",
-                },
-                fontWeight: 400,
-                color: "#183D35",
-                lineHeight: { xs: 1.18, md: 1.12 },
-                letterSpacing: "-0.025em",
-                textWrap: "balance",
-                mb: 2,
-              }}
-            >
-              {project.title}
-            </Typography>
-
-            <Typography
-              sx={{
-                fontSize: { xs: "1.02rem", sm: "1.15rem" },
-                lineHeight: 1.7,
-                color: "#52525B",
-                maxWidth: 760,
-                mb: 3.5,
-              }}
-            >
-              A look at the advertising creatives and campaign experiences
-              Aetibar can create to help businesses reach the right audience. All
-              sample brands, products, offers, and ad mockups below are
-              illustrative concept demonstrations.
-            </Typography>
-
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.8 }}>
-              <Link href="#creative-showcase" style={{ textDecoration: "none" }}>
-                <Button
-                  variant="contained"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
-                  sx={{
-                    bgcolor: "#183D35",
-                    color: "#FFFFFF",
-                    borderRadius: "9999px",
-                    px: 3.5,
-                    py: 1.25,
-                    fontSize: "0.95rem",
-                    fontWeight: 700,
-                    "&:hover": { bgcolor: "#3D765D" },
-                  }}
-                >
-                  Browse Sample Ad Creatives
-                </Button>
-              </Link>
-
-              <Link href="#capabilities" style={{ textDecoration: "none" }}>
-                <Button
-                  variant="outlined"
-                  sx={{
-                    color: "#183D35",
-                    borderColor: "rgba(24, 61, 53, 0.24)",
-                    bgcolor: "#FFFFFF",
-                    borderRadius: "9999px",
-                    px: 3,
-                    py: 1.25,
-                    fontSize: "0.95rem",
-                    fontWeight: 600,
-                    "&:hover": { borderColor: "#3D765D", bgcolor: "#FFFFFF" },
-                  }}
-                >
-                  What Aetibar Can Handle
-                </Button>
-              </Link>
-            </Box>
-          </Box>
-
-          {/* Visual 1: Main Campaign Creative Showcase */}
-          <Box
-            sx={{
-              bgcolor: "#FFFFFF",
-              p: { xs: 1, sm: 1.5 },
-              borderRadius: { xs: "16px", md: "22px" },
-              border: "1px solid rgba(24, 61, 53, 0.1)",
-              boxShadow: "0 16px 40px -16px rgba(24, 61, 53, 0.1)",
-            }}
-          >
+          <ProjectHeroEntrance>
             <Box
               sx={{
-                position: "relative",
-                width: "100%",
-                aspectRatio: "16 / 10",
-                borderRadius: { xs: "12px", md: "16px" },
-                overflow: "hidden",
-                bgcolor: "#F7F7F2",
+                display: "flex",
+                alignItems: "center",
+                gap: 1.5,
+                mb: 3,
+                flexWrap: "wrap",
               }}
             >
-              <Image
-                src="/images/portfolio/paid-ads-showcase/visual-1-main-showcase.png"
-                alt="Multi-industry concept advertising creatives across E-commerce, Real Estate, Education, and Hospitality"
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1400px"
-                style={{ objectFit: "cover", objectPosition: "top center" }}
-              />
+              <Link href="/work" style={{ textDecoration: "none" }}>
+                <Box
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.8,
+                    color: "#3D765D",
+                    fontSize: "0.88rem",
+                    fontWeight: 600,
+                    "&:hover": { color: "#183D35" },
+                  }}
+                >
+                  <ArrowBackIcon sx={{ fontSize: 16 }} />
+                  Back to All Work
+                </Box>
+              </Link>
+              <Typography sx={{ color: "#A1A1AA", fontSize: "0.85rem" }}>
+                /
+              </Typography>
+              <Typography
+                sx={{ color: "#52525B", fontSize: "0.85rem", fontWeight: 500 }}
+              >
+                Paid Advertising
+              </Typography>
             </Box>
-          </Box>
+
+            <Box
+              sx={{
+                maxWidth: 940,
+                textAlign: "left",
+                mb: { xs: 4, md: 5 },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.2,
+                  mb: 2.5,
+                }}
+              >
+                <Chip
+                  label="Self-Initiated Concept Project"
+                  size="small"
+                  sx={{
+                    bgcolor: "#D8E5D5",
+                    color: "#183D35",
+                    fontWeight: 700,
+                    fontSize: "0.75rem",
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    borderRadius: "9999px",
+                    border: "1px solid rgba(61, 118, 93, 0.25)",
+                  }}
+                />
+                <Chip
+                  label="Paid Advertising"
+                  size="small"
+                  sx={{
+                    bgcolor: "#FFFFFF",
+                    color: "#183D35",
+                    fontWeight: 600,
+                    fontSize: "0.75rem",
+                    borderRadius: "9999px",
+                    border: "1px solid rgba(24, 61, 53, 0.14)",
+                  }}
+                />
+              </Box>
+
+              <Typography
+                variant="h1"
+                sx={{
+                  fontFamily: '"DM Serif Display", serif',
+                  fontSize: {
+                    xs: "2rem",
+                    sm: "2.65rem",
+                    md: "3.2rem",
+                    lg: "3.45rem",
+                  },
+                  fontWeight: 400,
+                  color: "#183D35",
+                  lineHeight: { xs: 1.18, md: 1.12 },
+                  letterSpacing: "-0.025em",
+                  textWrap: "balance",
+                  mb: 2,
+                }}
+              >
+                {project.title}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontSize: { xs: "1.02rem", sm: "1.15rem" },
+                  lineHeight: 1.7,
+                  color: "#52525B",
+                  maxWidth: 760,
+                  mb: 3.5,
+                }}
+              >
+                A look at the advertising creatives and campaign experiences
+                Aetibar can create to help businesses reach the right audience. All
+                sample brands, products, offers, and ad mockups below are
+                illustrative concept demonstrations.
+              </Typography>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 1.8,
+                }}
+              >
+                <Link href="#creative-showcase" style={{ textDecoration: "none" }}>
+                  <Button
+                    variant="contained"
+                    endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                    sx={{
+                      bgcolor: "#183D35",
+                      color: "#FFFFFF",
+                      borderRadius: "9999px",
+                      px: 3.5,
+                      py: 1.25,
+                      fontSize: "0.95rem",
+                      fontWeight: 700,
+                      transition: "all 0.25s ease",
+                      "&:hover": { bgcolor: "#3D765D", transform: "translateY(-2px)" },
+                    }}
+                  >
+                    Browse Sample Ad Creatives
+                  </Button>
+                </Link>
+
+                <Link href="#capabilities" style={{ textDecoration: "none" }}>
+                  <Button
+                    variant="outlined"
+                    sx={{
+                      color: "#183D35",
+                      borderColor: "rgba(24, 61, 53, 0.24)",
+                      bgcolor: "#FFFFFF",
+                      borderRadius: "9999px",
+                      px: 3,
+                      py: 1.25,
+                      fontSize: "0.95rem",
+                      fontWeight: 600,
+                      transition: "all 0.25s ease",
+                      "&:hover": { borderColor: "#3D765D", bgcolor: "#FFFFFF", transform: "translateY(-2px)" },
+                    }}
+                  >
+                    What Aetibar Can Handle
+                  </Button>
+                </Link>
+              </Box>
+            </Box>
+          </ProjectHeroEntrance>
+
+          {/* Visual 1: Main Campaign Creative Showcase */}
+          <ProjectScrollReveal>
+            <Box
+              sx={{
+                bgcolor: "#FFFFFF",
+                p: { xs: 1, sm: 1.5 },
+                borderRadius: { xs: "16px", md: "22px" },
+                border: "1px solid rgba(24, 61, 53, 0.1)",
+                boxShadow: "0 16px 40px -16px rgba(24, 61, 53, 0.1)",
+                transition: "transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease",
+                "&:hover": {
+                  transform: "translateY(-4px)",
+                  boxShadow: "0 24px 48px -16px rgba(24, 61, 53, 0.18)",
+                  borderColor: "rgba(61, 118, 93, 0.35)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "16 / 10",
+                  borderRadius: { xs: "12px", md: "16px" },
+                  overflow: "hidden",
+                  bgcolor: "#F7F7F2",
+                }}
+              >
+                <Image
+                  src="/images/portfolio/paid-ads-showcase/visual-1-main-showcase.png"
+                  alt="Multi-industry concept advertising creatives across E-commerce, Real Estate, Education, and Hospitality"
+                  fill
+                  priority
+                  sizes="(max-width: 1200px) 100vw, 1400px"
+                  style={{ objectFit: "cover", objectPosition: "top center" }}
+                />
+              </Box>
+            </Box>
+          </ProjectScrollReveal>
           <Typography
             sx={{
               mt: 1.8,
@@ -792,29 +830,36 @@ export default function PaidAdsCreativeShowcaseCaseStudy({ project }: Props) {
 
           {/* 8 Concise Capability Tiles */}
           <Grid container spacing={2} sx={{ mb: 8 }}>
-            {serviceCapabilities.map((cap) => (
+            {serviceCapabilities.map((cap, idx) => (
               <Grid size={{ xs: 12, sm: 6, md: 3 }} key={cap.title}>
-                <Box
-                  sx={{
-                    p: 2.6,
-                    borderRadius: "16px",
-                    bgcolor: "#FFFFFF",
-                    border: "1px solid rgba(24, 61, 53, 0.08)",
-                    height: "100%",
-                  }}
-                >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.9, mb: 0.8 }}>
-                    <CheckCircleOutlineRoundedIcon
-                      sx={{ fontSize: 17, color: "#3D765D", flexShrink: 0 }}
-                    />
-                    <Typography sx={{ fontSize: "0.96rem", fontWeight: 700, color: "#183D35" }}>
-                      {cap.title}
+                <ProjectHoverCard delay={(idx % 4) * 0.06}>
+                  <Box
+                    sx={{
+                      p: 2.6,
+                      borderRadius: "16px",
+                      bgcolor: "#FFFFFF",
+                      border: "1px solid rgba(24, 61, 53, 0.08)",
+                      height: "100%",
+                      transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+                      "&:hover": {
+                        borderColor: "rgba(61, 118, 93, 0.35)",
+                        boxShadow: "0 14px 30px -14px rgba(24, 61, 53, 0.15)",
+                      },
+                    }}
+                  >
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.9, mb: 0.8 }}>
+                      <CheckCircleOutlineRoundedIcon
+                        sx={{ fontSize: 17, color: "#3D765D", flexShrink: 0 }}
+                      />
+                      <Typography sx={{ fontSize: "0.96rem", fontWeight: 700, color: "#183D35" }}>
+                        {cap.title}
+                      </Typography>
+                    </Box>
+                    <Typography sx={{ fontSize: "0.84rem", color: "#52525B", lineHeight: 1.55 }}>
+                      {cap.desc}
                     </Typography>
                   </Box>
-                  <Typography sx={{ fontSize: "0.84rem", color: "#52525B", lineHeight: 1.55 }}>
-                    {cap.desc}
-                  </Typography>
-                </Box>
+                </ProjectHoverCard>
               </Grid>
             ))}
           </Grid>
