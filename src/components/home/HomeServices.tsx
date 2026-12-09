@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Box, Container, Grid, Typography, Button } from "@mui/material";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -100,6 +100,54 @@ const automationService = {
   href: "/services/ai-automation-company-in-udaipur",
   icon: <SmartToyOutlinedIcon sx={{ fontSize: { xs: 22, md: 26 }, color: "#D8E5D5" }} />,
 };
+
+interface SpotlightCardProps {
+  children: React.ReactNode;
+  sx?: Record<string, unknown>;
+}
+
+function ServiceSpotlightCard({ children, sx }: SpotlightCardProps) {
+  const [pointer, setPointer] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  return (
+    <Box
+      onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setPointer({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          active: true,
+        });
+      }}
+      onMouseLeave={() => setPointer((prev) => ({ ...prev, active: false }))}
+      sx={{
+        position: "relative",
+        overflow: "hidden",
+        ...sx,
+      }}
+    >
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          opacity: pointer.active ? 1 : 0,
+          transition: "opacity 0.3s ease",
+          background: `radial-gradient(340px circle at ${pointer.x}px ${pointer.y}px, rgba(216, 229, 213, 0.14), transparent 70%)`,
+          zIndex: 0,
+        }}
+      />
+      <Box sx={{ position: "relative", zIndex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+        {children}
+      </Box>
+    </Box>
+  );
+}
 
 export default function HomeServices() {
   return (
@@ -235,7 +283,7 @@ export default function HomeServices() {
                 transition={{ duration: 0.85, delay: (idx % 3) * 0.16 + Math.floor(idx / 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 style={{ height: "100%" }}
               >
-                <Box
+                <ServiceSpotlightCard
                   sx={{
                     bgcolor: "rgba(255, 255, 255, 0.04)",
                     p: { xs: 2.2, sm: 2.6, md: 2.8 },
@@ -389,7 +437,7 @@ export default function HomeServices() {
                       </Button>
                     </Link>
                   </Box>
-                </Box>
+                </ServiceSpotlightCard>
               </motion.div>
             </Grid>
           ))}
@@ -402,7 +450,7 @@ export default function HomeServices() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Box
+              <ServiceSpotlightCard
                 sx={{
                   bgcolor: "rgba(255, 255, 255, 0.05)",
                   p: { xs: 2.2, sm: 3, md: 3.5 },
@@ -570,7 +618,7 @@ export default function HomeServices() {
                     </Box>
                   </Grid>
                 </Grid>
-              </Box>
+              </ServiceSpotlightCard>
             </motion.div>
           </Grid>
         </Grid>

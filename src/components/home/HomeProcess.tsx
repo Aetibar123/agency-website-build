@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Container, Grid, Typography } from "@mui/material";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 import ArchitectureOutlinedIcon from "@mui/icons-material/ArchitectureOutlined";
@@ -54,6 +54,17 @@ const steps = [
 
 export default function HomeProcess() {
   const [activeStep, setActiveStep] = useState<number>(0);
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (hasInteracted) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [hasInteracted]);
+
+  const progressPercentage = (activeStep / (steps.length - 1)) * 100;
 
   return (
     <Box
@@ -189,7 +200,7 @@ export default function HomeProcess() {
 
         {/* Connected 5-Stage Cards */}
         <Box sx={{ position: "relative" }}>
-          {/* Desktop Stage Flow Connector Track */}
+          {/* Desktop Stage Flow Connector Track with Animated Fill */}
           <Box
             sx={{
               display: { xs: "none", lg: "block" },
@@ -200,8 +211,18 @@ export default function HomeProcess() {
               height: "2px",
               bgcolor: "rgba(61, 118, 93, 0.16)",
               zIndex: 0,
+              overflow: "hidden",
             }}
-          />
+          >
+            <Box
+              sx={{
+                height: "100%",
+                width: `${progressPercentage}%`,
+                bgcolor: "#3D765D",
+                transition: "width 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+            />
+          </Box>
 
           <Grid container spacing={{ xs: 1.8, sm: 2.4, md: 2.6 }} sx={{ position: "relative", zIndex: 1 }}>
             {steps.map((step, idx) => {
@@ -222,8 +243,14 @@ export default function HomeProcess() {
                     style={{ height: "100%" }}
                   >
                     <Box
-                      onMouseEnter={() => setActiveStep(idx)}
-                      onClick={() => setActiveStep(idx)}
+                      onMouseEnter={() => {
+                        setHasInteracted(true);
+                        setActiveStep(idx);
+                      }}
+                      onClick={() => {
+                        setHasInteracted(true);
+                        setActiveStep(idx);
+                      }}
                       sx={{
                         bgcolor: isActive ? "#FFFFFF" : "#F7F7F2",
                         p: { xs: 2.2, sm: 2.6, md: 2.8 },

@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Box, Container, Typography, Button, Grid } from "@mui/material";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -7,11 +7,10 @@ import Image from "next/image";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineRounded";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import dynamic from "next/dynamic";
 const ThreeHeroCanvas = dynamic(() => import("./ThreeHeroCanvas"), {
   ssr: false,
@@ -52,8 +51,34 @@ const heroMetrics = [
 
 
 export default function HomeHero() {
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const [mountCanvas, setMountCanvas] = useState(false);
+
+  useEffect(() => {
+    // Skip heavy 528KB WebGL chunk on narrow mobile devices and defer until browser idle on desktop
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(() => setMountCanvas(true), { timeout: 600 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setMountCanvas(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const showcaseParallaxY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const showcaseScale = useTransform(scrollYProgress, [0, 1], [1, 0.975]);
+
   return (
     <Box
+      ref={heroSectionRef}
       component="section"
       sx={{
         position: "relative",
@@ -101,8 +126,8 @@ export default function HomeHero() {
         }}
       />
 
-      {/* Three.js Flowing 3D Silk Wave Background */}
-      <ThreeHeroCanvas />
+      {/* Three.js Flowing 3D Silk Wave Background (idle-deferred, desktop/tablet) */}
+      {mountCanvas && <ThreeHeroCanvas />}
 
       <Container maxWidth="xl" sx={{ position: "relative", zIndex: 2 }}>
         <Grid container spacing={{ xs: 5, md: 5, lg: 7 }} sx={{ alignItems: "center" }}>
@@ -169,40 +194,41 @@ export default function HomeHero() {
                 </Box>
               </motion.div>
 
-              {/* Main Headline */}
-              <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Typography
-                  variant="h1"
-                  sx={{
-                    fontFamily: '"DM Serif Display", serif',
-                    fontSize: { xs: "1.9rem", sm: "2.5rem", md: "2.75rem", lg: "3.25rem", xl: "4rem" },
-                    fontWeight: 400,
-                    color: "#183D35",
-                    lineHeight: { xs: 1.2, sm: 1.15, md: 1.12 },
-                    letterSpacing: "-0.025em",
-                    textWrap: "balance",
-                    mb: { xs: 2.5, md: 3 },
-                  }}
+              {/* Main Headline — Editorial Masked Reveal */}
+              <Box sx={{ overflow: "hidden", mb: { xs: 2.5, md: 3 } }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 42 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.85, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  Websites, Marketing, Branding &amp; AI —{" "}
-                  <Box
-                    component="span"
+                  <Typography
+                    variant="h1"
                     sx={{
-                      display: "inline",
-                      fontStyle: "italic",
-                      background: "linear-gradient(135deg, #3D765D 0%, #4D8F72 55%, #62A486 100%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
+                      fontFamily: '"DM Serif Display", serif',
+                      fontSize: { xs: "1.9rem", sm: "2.5rem", md: "2.75rem", lg: "3.25rem", xl: "4rem" },
+                      fontWeight: 400,
+                      color: "#183D35",
+                      lineHeight: { xs: 1.2, sm: 1.15, md: 1.12 },
+                      letterSpacing: "-0.025em",
+                      textWrap: "balance",
                     }}
                   >
-                    Built to Grow Your Business.
-                  </Box>
-                </Typography>
-              </motion.div>
+                    Websites, Marketing, Branding &amp; AI —{" "}
+                    <Box
+                      component="span"
+                      sx={{
+                        display: "inline",
+                        fontStyle: "italic",
+                        background: "linear-gradient(135deg, #3D765D 0%, #4D8F72 55%, #62A486 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                      }}
+                    >
+                      Built to Grow Your Business.
+                    </Box>
+                  </Typography>
+                </motion.div>
+              </Box>
 
               {/* Subtitle */}
               <motion.div
@@ -328,13 +354,16 @@ export default function HomeHero() {
             </Box>
           </Grid>
 
-          {/* Right Column: Showcase Image Frame */}
+          {/* Right Column: Showcase Image Frame with Subtle Scroll Parallax */}
           <Grid size={{ xs: 12, md: 6 }}>
             <motion.div
-              initial={{ opacity: 0, y: 45, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.05, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              style={{ y: showcaseParallaxY, scale: showcaseScale }}
             >
+              <motion.div
+                initial={{ opacity: 0, y: 45, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 1.05, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              >
               <Box
                 sx={{
                   position: "relative",
@@ -393,7 +422,8 @@ export default function HomeHero() {
                       alt="Aetibar Client Growth Dashboard showcasing Web & Apps, SEO & Ads, and AI Automation on a sunlit desk"
                       fill
                       priority
-                      sizes="(max-width: 900px) 100vw, 50vw"
+                      fetchPriority="high"
+                      sizes="(max-width: 900px) 92vw, 46vw"
                       style={{
                         objectFit: "cover",
                         objectPosition: "center center",
@@ -516,6 +546,7 @@ export default function HomeHero() {
                   </Box>
                 </Box>
               </Box>
+              </motion.div>
             </motion.div>
           </Grid>
         </Grid>

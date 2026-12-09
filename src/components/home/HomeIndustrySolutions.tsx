@@ -1,8 +1,9 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Box, Container, Grid, Typography } from "@mui/material";
+import { Box, Button, Container, Grid, Typography } from "@mui/material";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import LocalHospitalOutlinedIcon from "@mui/icons-material/LocalHospitalOutlined";
 import LocalCafeOutlinedIcon from "@mui/icons-material/LocalCafeOutlined";
@@ -116,6 +117,8 @@ const industries: IndustryCardItem[] = [
 ];
 
 export default function HomeIndustrySolutions() {
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
   return (
     <Box
       component="section"
@@ -284,7 +287,6 @@ export default function HomeIndustrySolutions() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    loading="eager"
                     style={{
                       objectFit: "cover",
                       objectPosition: item.objectPosition ?? "center",
@@ -451,7 +453,7 @@ export default function HomeIndustrySolutions() {
                 key={item.title}
                 sx={{
                   display: {
-                    xs: idx >= 4 ? "none" : "block",
+                    xs: !showAllMobile && idx >= 4 ? "none" : "block",
                     sm: "block",
                   },
                 }}
@@ -488,6 +490,46 @@ export default function HomeIndustrySolutions() {
             );
           })}
         </Grid>
+
+        {/* Mobile-only expand toggle so all 8 industries (including Manufacturing) remain accessible */}
+        <Box
+          sx={{
+            display: { xs: "flex", sm: "none" },
+            justifyContent: "center",
+            mt: 3.5,
+          }}
+        >
+          <Button
+            variant="outlined"
+            onClick={() => setShowAllMobile((prev) => !prev)}
+            endIcon={
+              <ExpandMoreRoundedIcon
+                sx={{
+                  fontSize: 18,
+                  transform: showAllMobile ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.25s ease",
+                }}
+              />
+            }
+            sx={{
+              color: "#183D35",
+              borderColor: "rgba(24, 61, 53, 0.22)",
+              bgcolor: "#F7F7F2",
+              borderRadius: "9999px",
+              px: 2.8,
+              py: 1,
+              fontSize: "0.86rem",
+              fontWeight: 600,
+              textTransform: "none",
+              "&:hover": {
+                borderColor: "#3D765D",
+                bgcolor: "#D8E5D5",
+              },
+            }}
+          >
+            {showAllMobile ? "Show Fewer Industries" : "View All 8 Industries"}
+          </Button>
+        </Box>
       </Container>
     </Box>
   );
