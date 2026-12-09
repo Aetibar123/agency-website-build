@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { Box, Container, Grid, Typography, Button } from "@mui/material";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,25 +13,36 @@ import AdsClickOutlinedIcon from "@mui/icons-material/AdsClickOutlined";
 import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import { motion } from "framer-motion";
-import { workProjects, WorkProject } from "../../data/workData";
+import {
+  homeFeaturedWork,
+  type HomeFeaturedWorkItem,
+} from "../../data/homeWorkData";
 
-// Featured 8-card showcase covering all core digital service categories (4x2 grid)
-const featuredSlugs = [
-  "royal-marble-industries-website",
-  "auren-luxury-real-estate-website",
-  "premium-collections-ecommerce-website",
-  "ironvault-fitness-mobile-app-concept",
-  "ai-lead-management-automation",
-  "seo-search-visibility-showcase",
-  "paid-advertising-creative-showcase",
-  "social-media-marketing-showcase",
-];
+const workFilterTabs = [
+  { id: "all", label: "All Work" },
+  { id: "websites", label: "Websites" },
+  { id: "apps", label: "Mobile Apps" },
+  { id: "growth", label: "SEO & Ads" },
+  { id: "social-ai", label: "Social & AI" },
+] as const;
 
-const featuredProjects = featuredSlugs
-  .map((slug) => workProjects.find((project) => project.slug === slug))
-  .filter((project): project is WorkProject => Boolean(project));
+type WorkFilterId = (typeof workFilterTabs)[number]["id"];
 
-function getCardServiceBadge(project: WorkProject) {
+function matchesWorkFilter(
+  project: HomeFeaturedWorkItem,
+  filter: WorkFilterId
+): boolean {
+  if (filter === "all") return true;
+  if (filter === "websites") return project.category === "Websites & E-commerce";
+  if (filter === "apps") return project.category === "Mobile Apps";
+  if (filter === "growth") return project.category === "SEO" || project.category === "Paid Advertising";
+  if (filter === "social-ai") {
+    return project.category === "Social Media Marketing" || project.category === "AI Automation";
+  }
+  return true;
+}
+
+function getCardServiceBadge(project: HomeFeaturedWorkItem) {
   if (project.slug === "premium-collections-ecommerce-website") {
     return {
       label: "E-Commerce",
@@ -80,6 +91,16 @@ function getCardServiceBadge(project: WorkProject) {
 }
 
 export default function HomeWork() {
+  const [activeFilter, setActiveFilter] = useState<WorkFilterId>("all");
+
+  const visibleProjects = useMemo(
+    () =>
+      homeFeaturedWork.filter((project) =>
+        matchesWorkFilter(project, activeFilter)
+      ),
+    [activeFilter]
+  );
+
   return (
     <Box
       component="section"
@@ -189,11 +210,71 @@ export default function HomeWork() {
             >
              Explore how we approach website development, improve search visibility, create engaging social media campaigns, run paid advertising, and build AI-powered automation for business needs.
             </Typography>
+
+            {/* Interactive Discipline Filter Pills */}
+            <Box
+              sx={{
+                display: "inline-flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: 0.75,
+                mt: 3.5,
+                p: 0.75,
+                borderRadius: "9999px",
+                bgcolor: "#FFFFFF",
+                border: "1px solid rgba(24, 61, 53, 0.1)",
+                boxShadow: "0 4px 16px rgba(24, 61, 53, 0.04)",
+              }}
+            >
+              {workFilterTabs.map((tab) => {
+                const isSelected = activeFilter === tab.id;
+                return (
+                  <Box
+                    key={tab.id}
+                    component="button"
+                    type="button"
+                    onClick={() => setActiveFilter(tab.id)}
+                    sx={{
+                      position: "relative",
+                      border: "none",
+                      background: "transparent",
+                      px: { xs: 1.5, sm: 2.1 },
+                      py: 0.8,
+                      borderRadius: "9999px",
+                      cursor: "pointer",
+                      fontSize: { xs: "0.75rem", sm: "0.82rem" },
+                      fontWeight: 600,
+                      color: isSelected ? "#FFFFFF" : "#52525B",
+                      transition: "color 0.22s ease",
+                      zIndex: 1,
+                      "&:hover": {
+                        color: isSelected ? "#FFFFFF" : "#183D35",
+                      },
+                    }}
+                  >
+                    {isSelected && (
+                      <motion.div
+                        layoutId="home-work-filter-pill"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          borderRadius: "9999px",
+                          backgroundColor: "#183D35",
+                          zIndex: -1,
+                        }}
+                      />
+                    )}
+                    {tab.label}
+                  </Box>
+                );
+              })}
+            </Box>
           </Box>
         </motion.div>
 
         <Grid container spacing={2.5} sx={{ justifyContent: "center" }}>
-          {featuredProjects.map((project, idx) => {
+          {visibleProjects.map((project, idx) => {
             const badgeMeta = getCardServiceBadge(project);
 
             return (
@@ -202,13 +283,19 @@ export default function HomeWork() {
                   xs: 12,
                   sm: 6,
                   lg:
-                    featuredProjects.length <= 2
+                    visibleProjects.length <= 2
                       ? 6
-                      : featuredProjects.length === 4 || featuredProjects.length === 8
+                      : visibleProjects.length === 4 || visibleProjects.length === 8
                         ? 3
                         : 4,
                 }}
                 key={project.slug}
+                sx={{
+                  display: {
+                    xs: activeFilter === "all" && idx >= 4 ? "none" : "block",
+                    sm: "block",
+                  },
+                }}
               >
                 <motion.div
                   initial={{ opacity: 0, y: 45, scale: 0.96 }}

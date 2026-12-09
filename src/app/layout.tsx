@@ -15,6 +15,7 @@ const poppins = Poppins({
 const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
   weight: ["400"],
+  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-dm-serif",
 });
@@ -151,11 +152,11 @@ export default function RootLayout({
         />
 
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-EBH9X58H1B"
         />
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -163,16 +164,6 @@ export default function RootLayout({
             gtag('config', 'G-EBH9X58H1B');
           `}
         </Script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body
         className={`${poppins.className} ${dmSerif.variable}`}

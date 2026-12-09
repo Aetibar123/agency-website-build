@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import HomeHero from "../components/home/HomeHero";
+import HomeCapabilityMarquee from "../components/home/HomeCapabilityMarquee";
 import HomeWhyWorkWithUs from "../components/home/HomeWhyWorkWithUs";
 import HomeServices from "../components/home/HomeServices";
 import HomeIndustrySolutions from "../components/home/HomeIndustrySolutions";
@@ -405,6 +406,9 @@ export default function HomePage() {
 
       {/* Section 1: Hero */}
       <HomeHero />
+
+      {/* Editorial Capability Marquee */}
+      <HomeCapabilityMarquee />
 
       {/* Section 2: Why Work With Us */}
       <HomeWhyWorkWithUs />

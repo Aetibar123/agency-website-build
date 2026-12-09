@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Box, Container, Grid, Typography, Button } from "@mui/material";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
@@ -17,125 +17,137 @@ const coreServices = [
   {
     badge: "Web Development",
     title: "Websites Built Around Your Business",
-    desc: "Professional business websites and online stores that make it easy for customers to understand what you offer and get in touch.",
-    details:
-      "Whether you need a simple business website, an online store, or a more customized web platform, we build it around your business requirements. We focus on clear information, easy navigation, useful customer actions, and a solid foundation for future growth.",
+    desc: "Business websites, online stores, and custom portals designed for clear navigation and enquiries.",
     bullets: [
       "Business websites & online stores",
-      "Custom customer portals & booking systems",
-      "Clear navigation and customer enquiry paths",
-      "SEO-ready website foundations",
+      "Custom portals & booking systems",
+      "SEO-ready site structure",
     ],
     href: "/services/web-development-company-in-udaipur",
-    icon: <LanguageIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <LanguageIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
-
   {
     badge: "Mobile Apps",
     title: "Mobile Apps for Customers & Teams",
-    desc: "Custom iOS and Android apps that help customers use your services and teams manage work while on the go.",
-    details:
-      "We develop mobile applications around specific business needs, from customer-facing apps for bookings and orders to internal tools for field teams, job management, and data collection. Where required, apps can also support offline work and synchronization.",
+    desc: "Custom iOS and Android apps for customer services, bookings, and field operations.",
     bullets: [
       "iOS & Android applications",
-      "Customer booking, ordering & service apps",
-      "Field team & job management tools",
-      "Offline data capture & synchronization",
+      "Customer booking & service apps",
+      "Field team workflow tools",
     ],
     href: "/services/mobile-app-development-company-in-udaipur",
-    icon: <PhoneIphoneIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <PhoneIphoneIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
-
   {
     badge: "Search Engine Optimization",
     title: "SEO That Helps Customers Find You",
-    desc: "Improve your visibility on Google so people searching for your products or services can discover your business.",
-    details:
-      "We improve the parts of your website and online presence that help search engines understand your business. Our SEO work can include technical improvements, keyword research, local search optimization, Google Business Profile work, and useful content.",
+    desc: "Improve visibility on Google so buyers searching for your offerings can discover you.",
     bullets: [
       "Technical & on-page SEO",
       "Local SEO & Google Business Profile",
-      "Keyword research & content optimization",
-      "Search performance reporting",
+      "Keyword & content optimisation",
     ],
     href: "/services/seo-service-in-udaipur",
-    icon: <SearchIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <SearchIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
-
   {
     badge: "Paid Advertising",
     title: "Google & Meta Ads for Your Business",
-    desc: "Reach relevant audiences through targeted advertising on Google, Instagram, and Facebook with controlled budgets.",
-    details:
-      "We plan and manage paid campaigns based on your business goals, target audience, location, and available budget. Campaigns are monitored and adjusted over time, with conversion tracking where the required setup is available.",
+    desc: "Targeted campaigns on Google, Instagram, and Facebook planned around your audience and budget.",
     bullets: [
       "Google Search & Call campaigns",
-      "Instagram & Facebook advertising",
-      "Keyword & audience targeting",
-      "Conversion tracking & performance reporting",
+      "Instagram & Facebook ads",
+      "Conversion tracking & reporting",
     ],
     href: "/services/performance-marketing-company-in-udaipur",
-    icon: <AdsClickOutlinedIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <AdsClickOutlinedIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
-
   {
     badge: "Social Media Marketing",
     title: "A Consistent Social Media Presence",
-    desc: "Keep your business active and professional on social media with planned content, branded visuals, and clear messaging.",
-    details:
-      "We handle the ongoing work behind your social media presence, including content planning, captions, branded posts, and publishing. The focus is on communicating what your business offers clearly and giving customers a reason to stay engaged.",
+    desc: "Keep your brand active online with planned content, visuals, and clear messaging.",
     bullets: [
       "Monthly content planning",
       "Branded posts, carousels & reels",
       "Instagram, Facebook & LinkedIn",
-      "Publishing & performance reporting",
     ],
     href: "/services/social-media-marketing-service-in-udaipur",
-    icon: <ShareOutlinedIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <ShareOutlinedIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
-
   {
     badge: "Digital Marketing",
     title: "Complete Digital Growth & Marketing",
-    desc: "Grow your online presence, reach targeted customers, and generate qualified enquiries through integrated digital marketing strategies.",
-    details:
-      "We provide comprehensive digital marketing services that combine search engine optimization, content-driven social media marketing, and targeted advertising on Google & Meta. Everything is managed to improve visibility and bring consistent business inquiries.",
+    desc: "Integrated SEO, social media, and paid campaigns aligned to strengthen online enquiries.",
     bullets: [
-      "Integrated SEO, SMM & PPC strategy",
-      "Targeted lead generation campaigns",
-      "Brand visibility & reputation building",
-      "Transparent reporting & conversion tracking",
+      "Unified SEO, SMM & PPC strategy",
+      "Targeted enquiry campaigns",
+      "Transparent monthly reporting",
     ],
     href: "/services/digital-marketing-company-in-udaipur",
-    icon: <CampaignOutlinedIcon sx={{ fontSize: 26, color: "#D8E5D5" }} />,
+    icon: <CampaignOutlinedIcon sx={{ fontSize: { xs: 20, md: 22 }, color: "#D8E5D5" }} />,
   },
 ];
 
-
-
 const automationService = {
-
-badge: "Efficiency & Automation",
-
-title: "AI & Business Workflow Automation",
-
-desc: "Reduce repetitive data entry, follow-ups, and routine customer communication so your team can focus on more important work.",
-
-details:
-  "If your team spends too much time moving customer information between forms, spreadsheets, emails, or other tools, we can automate those steps. We connect the software your business already uses—such as WhatsApp, Gmail, Google Sheets, and CRMs—so information can move between systems and routine tasks can happen automatically.",
-
-bullets: [
-  "New enquiries automatically routed to the right person or channel",
-  "Customer details synced between forms, spreadsheets, and business tools",
-  "Automated follow-ups and responses for routine customer questions",
-  "AI-assisted workflows for documents, customer support, and repetitive tasks",
-],
-
-href: "/services/ai-automation-company-in-udaipur",
-
-
-  icon: <SmartToyOutlinedIcon sx={{ fontSize: 30, color: "#D8E5D5" }} />,
+  badge: "Efficiency & Automation",
+  title: "AI & Business Workflow Automation",
+  desc: "Connect tools like WhatsApp, Gmail, Google Sheets, and CRMs to reduce repetitive data entry and speed up routine follow-ups.",
+  bullets: [
+    "Enquiries routed automatically to the right person",
+    "Customer details synced across forms, sheets & CRMs",
+    "Automated follow-ups & AI-assisted workflows",
+  ],
+  href: "/services/ai-automation-company-in-udaipur",
+  icon: <SmartToyOutlinedIcon sx={{ fontSize: { xs: 22, md: 26 }, color: "#D8E5D5" }} />,
 };
+
+interface SpotlightCardProps {
+  children: React.ReactNode;
+  sx?: Record<string, unknown>;
+}
+
+function ServiceSpotlightCard({ children, sx }: SpotlightCardProps) {
+  const [pointer, setPointer] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  return (
+    <Box
+      onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setPointer({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          active: true,
+        });
+      }}
+      onMouseLeave={() => setPointer((prev) => ({ ...prev, active: false }))}
+      sx={{
+        position: "relative",
+        overflow: "hidden",
+        ...sx,
+      }}
+    >
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          opacity: pointer.active ? 1 : 0,
+          transition: "opacity 0.3s ease",
+          background: `radial-gradient(340px circle at ${pointer.x}px ${pointer.y}px, rgba(216, 229, 213, 0.14), transparent 70%)`,
+          zIndex: 0,
+        }}
+      />
+      <Box sx={{ position: "relative", zIndex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+        {children}
+      </Box>
+    </Box>
+  );
+}
 
 export default function HomeServices() {
   return (
@@ -143,7 +155,7 @@ export default function HomeServices() {
       component="section"
       id="services"
       sx={{
-        py: { xs: 12, md: 16 },
+        py: { xs: 7, md: 10 },
         bgcolor: "#183D35",
         color: "#FFFFFF",
         position: "relative",
@@ -185,7 +197,7 @@ export default function HomeServices() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Box sx={{ maxWidth: { xs: "100%", sm: 800, md: 880 }, mx: "auto", textAlign: "center", mb: { xs: 6, md: 7.5 } }}>
+          <Box sx={{ maxWidth: { xs: "100%", sm: 800, md: 880 }, mx: "auto", textAlign: "center", mb: { xs: 4, md: 5.5 } }}>
             <Box
               sx={{
                 display: "inline-flex",
@@ -261,7 +273,7 @@ export default function HomeServices() {
           </Box>
         </motion.div>
 
-        <Grid container spacing={3.5}>
+        <Grid container spacing={{ xs: 2, md: 2.5 }}>
           {coreServices.map((service, idx) => (
             <Grid size={{ xs: 12, md: 6, lg: 4 }} key={idx}>
               <motion.div
@@ -271,11 +283,11 @@ export default function HomeServices() {
                 transition={{ duration: 0.85, delay: (idx % 3) * 0.16 + Math.floor(idx / 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 style={{ height: "100%" }}
               >
-                <Box
+                <ServiceSpotlightCard
                   sx={{
                     bgcolor: "rgba(255, 255, 255, 0.04)",
-                    p: { xs: 3.5, sm: 4 },
-                    borderRadius: { xs: "20px", md: "24px" },
+                    p: { xs: 2.2, sm: 2.6, md: 2.8 },
+                    borderRadius: { xs: "16px", md: "20px" },
                     border: "1px solid rgba(216, 229, 213, 0.14)",
                     height: "100%",
                     display: "flex",
@@ -298,14 +310,14 @@ export default function HomeServices() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        mb: 2.5,
+                        mb: { xs: 1.5, md: 1.8 },
                       }}
                     >
                       <Box
                         sx={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: "14px",
+                          width: { xs: 38, md: 42 },
+                          height: { xs: 38, md: 42 },
+                          borderRadius: "11px",
                           bgcolor: "rgba(216, 229, 213, 0.1)",
                           border: "1px solid rgba(216, 229, 213, 0.2)",
                           boxShadow: "0 2px 6px rgba(0, 0, 0, 0.2)",
@@ -318,7 +330,7 @@ export default function HomeServices() {
                       </Box>
                       <Typography
                         sx={{
-                          fontSize: "0.72rem",
+                          fontSize: { xs: "0.66rem", md: "0.7rem" },
                           fontWeight: 700,
                           fontFamily: "monospace",
                           letterSpacing: "0.05em",
@@ -326,8 +338,8 @@ export default function HomeServices() {
                           color: "#D8E5D5",
                           bgcolor: "rgba(216, 229, 213, 0.12)",
                           border: "1px solid rgba(216, 229, 213, 0.25)",
-                          px: 1.5,
-                          py: 0.4,
+                          px: 1.3,
+                          py: 0.35,
                           borderRadius: "9999px",
                         }}
                       >
@@ -339,12 +351,12 @@ export default function HomeServices() {
                       variant="h3"
                       sx={{
                         fontFamily: '"DM Serif Display", serif',
-                        fontSize: { xs: "1.25rem", sm: "1.35rem" },
+                        fontSize: { xs: "1.14rem", sm: "1.22rem", md: "1.26rem" },
                         fontWeight: 400,
                         letterSpacing: "-0.015em",
                         color: "#FFFFFF",
-                        mb: 1,
-                        lineHeight: 1.3,
+                        mb: 0.75,
+                        lineHeight: 1.28,
                         textWrap: "balance",
                       }}
                     >
@@ -353,54 +365,42 @@ export default function HomeServices() {
 
                     <Typography
                       sx={{
-                        fontSize: "0.9rem",
-                        fontWeight: 600,
-                        color: "#D8E5D5",
-                        mb: 1.4,
-                        lineHeight: 1.45,
+                        fontSize: { xs: "0.84rem", md: "0.88rem" },
+                        fontWeight: 400,
+                        color: "rgba(216, 229, 213, 0.85)",
+                        mb: { xs: 1.4, md: 1.6 },
+                        lineHeight: 1.55,
                       }}
                     >
                       {service.desc}
                     </Typography>
 
-                    <Typography
-                      sx={{
-                        fontSize: "0.875rem",
-                        lineHeight: 1.65,
-                        color: "rgba(216, 229, 213, 0.8)",
-                        mb: 2.5,
-                      }}
-                    >
-                      {service.details}
-                    </Typography>
-
-                    <Box sx={{ mb: 3, display: "flex", flexDirection: "column", gap: 1 }}>
+                    <Box sx={{ mb: { xs: 1.6, md: 2 }, display: "flex", flexDirection: "column", gap: 0.7 }}>
                       {service.bullets.map((b, bIdx) => (
-                        <Box key={bIdx} sx={{ display: "flex", alignItems: "flex-start", gap: 1.2 }}>
+                        <Box key={bIdx} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                           <Box
                             sx={{
-                              width: 16,
-                              height: 16,
+                              width: 15,
+                              height: 15,
                               borderRadius: "50%",
                               bgcolor: "rgba(216, 229, 213, 0.15)",
                               color: "#D8E5D5",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              fontSize: "0.7rem",
+                              fontSize: "0.65rem",
                               fontWeight: 800,
                               flexShrink: 0,
-                              mt: 0.2,
                             }}
                           >
                             ✓
                           </Box>
                           <Typography
                             sx={{
-                              fontSize: "0.825rem",
+                              fontSize: { xs: "0.78rem", md: "0.81rem" },
                               color: "rgba(255, 255, 255, 0.88)",
                               fontWeight: 500,
-                              lineHeight: 1.5,
+                              lineHeight: 1.4,
                             }}
                           >
                             {b}
@@ -410,16 +410,16 @@ export default function HomeServices() {
                     </Box>
                   </Box>
 
-                  <Box sx={{ pt: 2, borderTop: "1px solid rgba(216, 229, 213, 0.12)" }}>
+                  <Box sx={{ pt: 1.4, borderTop: "1px solid rgba(216, 229, 213, 0.12)" }}>
                     <Link href={service.href} style={{ textDecoration: "none" }}>
                       <Button
                         variant="text"
-                        endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
+                        endIcon={<ArrowForwardIcon sx={{ fontSize: 15 }} />}
                         sx={{
                           p: 0,
                           color: "#D8E5D5",
                           fontWeight: 700,
-                          fontSize: "0.9rem",
+                          fontSize: "0.85rem",
                           textTransform: "none",
                           "&:hover": {
                             color: "#FFFFFF",
@@ -437,7 +437,7 @@ export default function HomeServices() {
                       </Button>
                     </Link>
                   </Box>
-                </Box>
+                </ServiceSpotlightCard>
               </motion.div>
             </Grid>
           ))}
@@ -450,11 +450,11 @@ export default function HomeServices() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Box
+              <ServiceSpotlightCard
                 sx={{
                   bgcolor: "rgba(255, 255, 255, 0.05)",
-                  p: { xs: 3.5, sm: 4.5, md: 5 },
-                  borderRadius: { xs: "20px", md: "28px" },
+                  p: { xs: 2.2, sm: 3, md: 3.5 },
+                  borderRadius: { xs: "16px", md: "22px" },
                   border: "1.5px solid rgba(216, 229, 213, 0.25)",
                   boxShadow: "0 8px 30px rgba(0, 0, 0, 0.3)",
                   backdropFilter: "blur(12px)",
@@ -469,14 +469,14 @@ export default function HomeServices() {
                   },
                 }}
               >
-                <Grid container spacing={{ xs: 3, md: 4 }} sx={{ alignItems: "center" }}>
+                <Grid container spacing={{ xs: 2, md: 3 }} sx={{ alignItems: "center" }}>
                   <Grid size={{ xs: 12, md: 7 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1.3, mb: 1.5 }}>
                       <Box
                         sx={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: "14px",
+                          width: { xs: 38, md: 42 },
+                          height: { xs: 38, md: 42 },
+                          borderRadius: "11px",
                           bgcolor: "rgba(216, 229, 213, 0.1)",
                           border: "1px solid rgba(216, 229, 213, 0.2)",
                           display: "flex",
@@ -489,7 +489,7 @@ export default function HomeServices() {
                       </Box>
                       <Typography
                         sx={{
-                          fontSize: "0.75rem",
+                          fontSize: { xs: "0.68rem", md: "0.72rem" },
                           fontWeight: 700,
                           fontFamily: "monospace",
                           letterSpacing: "0.06em",
@@ -497,8 +497,8 @@ export default function HomeServices() {
                           color: "#D8E5D5",
                           bgcolor: "rgba(216, 229, 213, 0.12)",
                           border: "1px solid rgba(216, 229, 213, 0.25)",
-                          px: 1.8,
-                          py: 0.5,
+                          px: 1.5,
+                          py: 0.4,
                           borderRadius: "9999px",
                         }}
                       >
@@ -510,11 +510,11 @@ export default function HomeServices() {
                       variant="h3"
                       sx={{
                         fontFamily: '"DM Serif Display", serif',
-                        fontSize: { xs: "1.45rem", sm: "1.65rem", md: "1.85rem" },
+                        fontSize: { xs: "1.25rem", sm: "1.45rem", md: "1.6rem" },
                         fontWeight: 400,
                         letterSpacing: "-0.02em",
                         color: "#FFFFFF",
-                        mb: 1.2,
+                        mb: 0.9,
                         lineHeight: 1.25,
                       }}
                     >
@@ -523,37 +523,26 @@ export default function HomeServices() {
 
                     <Typography
                       sx={{
-                        fontSize: "0.95rem",
-                        fontWeight: 600,
-                        color: "#D8E5D5",
-                        mb: 1.8,
-                        lineHeight: 1.5,
+                        fontSize: { xs: "0.86rem", md: "0.92rem" },
+                        fontWeight: 400,
+                        color: "rgba(216, 229, 213, 0.85)",
+                        mb: 2,
+                        lineHeight: 1.58,
                       }}
                     >
                       {automationService.desc}
                     </Typography>
 
-                    <Typography
-                      sx={{
-                        fontSize: "0.9rem",
-                        lineHeight: 1.7,
-                        color: "rgba(216, 229, 213, 0.85)",
-                        mb: 3,
-                      }}
-                    >
-                      {automationService.details}
-                    </Typography>
-
                     <Link href={automationService.href} style={{ textDecoration: "none" }}>
                       <Button
                         variant="contained"
-                        endIcon={<ArrowForwardIcon sx={{ fontSize: 18 }} />}
+                        endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
                         sx={{
                           bgcolor: "#D8E5D5",
                           color: "#183D35",
-                          px: 3.5,
-                          py: 1.2,
-                          fontSize: "0.9rem",
+                          px: { xs: 2.6, md: 3 },
+                          py: { xs: 0.95, md: 1.05 },
+                          fontSize: { xs: "0.82rem", md: "0.86rem" },
                           fontWeight: 700,
                           borderRadius: "9999px",
                           boxShadow: "0 6px 20px rgba(0, 0, 0, 0.3)",
@@ -574,18 +563,18 @@ export default function HomeServices() {
                     <Box
                       sx={{
                         bgcolor: "rgba(0, 0, 0, 0.2)",
-                        p: { xs: 3, sm: 3.5 },
-                        borderRadius: "20px",
+                        p: { xs: 2, sm: 2.4, md: 2.6 },
+                        borderRadius: "16px",
                         border: "1px solid rgba(216, 229, 213, 0.15)",
                         boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
                         display: "flex",
                         flexDirection: "column",
-                        gap: 2,
+                        gap: 1.1,
                       }}
                     >
                       <Typography
                         sx={{
-                          fontSize: "0.85rem",
+                          fontSize: { xs: "0.74rem", md: "0.78rem" },
                           fontWeight: 700,
                           color: "#D8E5D5",
                           letterSpacing: "0.02em",
@@ -593,34 +582,33 @@ export default function HomeServices() {
                           fontFamily: "monospace",
                         }}
                       >
-                        How Automation Saves Your Business Time:
+                        How Automation Helps:
                       </Typography>
                       {automationService.bullets.map((b, bIdx) => (
-                        <Box key={bIdx} sx={{ display: "flex", alignItems: "flex-start", gap: 1.4 }}>
+                        <Box key={bIdx} sx={{ display: "flex", alignItems: "center", gap: 1.1 }}>
                           <Box
                             sx={{
-                              width: 20,
-                              height: 20,
+                              width: 17,
+                              height: 17,
                               borderRadius: "50%",
                               bgcolor: "rgba(216, 229, 213, 0.15)",
                               color: "#D8E5D5",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              fontSize: "0.75rem",
+                              fontSize: "0.68rem",
                               fontWeight: 800,
                               flexShrink: 0,
-                              mt: 0.2,
                             }}
                           >
                             ✓
                           </Box>
                           <Typography
                             sx={{
-                              fontSize: "0.85rem",
+                              fontSize: { xs: "0.79rem", md: "0.82rem" },
                               color: "rgba(255, 255, 255, 0.9)",
                               fontWeight: 500,
-                              lineHeight: 1.55,
+                              lineHeight: 1.45,
                             }}
                           >
                             {b}
@@ -630,7 +618,7 @@ export default function HomeServices() {
                     </Box>
                   </Grid>
                 </Grid>
-              </Box>
+              </ServiceSpotlightCard>
             </motion.div>
           </Grid>
         </Grid>

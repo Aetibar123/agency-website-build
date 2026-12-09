@@ -9,7 +9,10 @@ export default function ThreeHeroCanvas() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Renderer setup
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
@@ -23,65 +26,58 @@ export default function ThreeHeroCanvas() {
     camera.position.set(0, -6, 42);
     camera.lookAt(0, 0, 0);
 
-    // Warm Ambient and Directional Lights
-    const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.8);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0x3D765D, 2.5);
+    const dirLight1 = new THREE.DirectionalLight(0x3d765d, 2.5);
     dirLight1.position.set(20, 20, 30);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x529677, 1.8);
+    const dirLight2 = new THREE.DirectionalLight(0x62a486, 1.8);
     dirLight2.position.set(-20, -10, 20);
     scene.add(dirLight2);
 
-    // Group for mouse interaction and positioning
     const waveGroup = new THREE.Group();
     scene.add(waveGroup);
 
-    // Flowing 3D Silk Plane Geometry
-    const gridX = 70;
-    const gridY = 46;
+    const gridX = 64;
+    const gridY = 42;
     const width = 80;
     const height = 48;
     const geometry = new THREE.PlaneGeometry(width, height, gridX, gridY);
 
-    // Save initial vertex positions
     const posAttr = geometry.attributes.position as THREE.BufferAttribute;
     const count = posAttr.count;
-    const originalZ = new Float32Array(count);
     const colors = new Float32Array(count * 3);
 
-    // Warm Sunset Color Gradient (Ember -> Sunset Orange -> Golden Amber)
-    const colorDeep = new THREE.Color("#3D765D");  // Valleys
-    const colorMid = new THREE.Color("#4D8F72");   // Slopes
-    const colorPeak = new THREE.Color("#FBBF24");  // Crests
+    // Cohesive Aetibar Emerald -> Sage -> Soft Ivory Crest Palette (pre-allocated)
+    const colorDeep = new THREE.Color("#183D35");
+    const colorMid = new THREE.Color("#3D765D");
+    const colorPeak = new THREE.Color("#D8E5D5");
+    const scratchColor = new THREE.Color();
 
     for (let i = 0; i < count; i++) {
-      originalZ[i] = 0;
-      // Default initial gradient based on Y coordinate
       const yNorm = (posAttr.getY(i) + height / 2) / height;
-      const c = new THREE.Color().lerpColors(colorDeep, colorPeak, yNorm);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+      scratchColor.lerpColors(colorDeep, colorPeak, yNorm);
+      colors[i * 3] = scratchColor.r;
+      colors[i * 3 + 1] = scratchColor.g;
+      colors[i * 3 + 2] = scratchColor.b;
     }
 
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-    // Dual Layer: Fine Architectural Silk Wireframe + Soft Translucent Glow Mesh
     const wireframeMaterial = new THREE.MeshBasicMaterial({
       wireframe: true,
       vertexColors: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.24,
       blending: THREE.AdditiveBlending,
     });
 
     const surfaceMaterial = new THREE.MeshStandardMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.1,
       roughness: 0.4,
       metalness: 0.1,
       side: THREE.DoubleSide,
@@ -94,12 +90,10 @@ export default function ThreeHeroCanvas() {
     waveGroup.add(surfaceMesh);
     waveGroup.add(wireframeMesh);
 
-    // Tilt the plane to look like a sweeping digital terrain/silk wave
     waveGroup.rotation.x = -Math.PI / 2.7;
     waveGroup.rotation.z = -Math.PI / 18;
     waveGroup.position.y = -2;
 
-    // Mouse Coordinates tracking
     let mouseX = 0;
     let mouseY = 0;
     let targetMouseX = 0;
@@ -114,7 +108,6 @@ export default function ThreeHeroCanvas() {
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
-    // Handle Resize
     const handleResize = () => {
       if (!canvas) return;
       const parent = canvas.parentElement;
@@ -129,23 +122,19 @@ export default function ThreeHeroCanvas() {
     handleResize();
     window.addEventListener("resize", handleResize);
 
-    // Animation Loop
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
+    const renderFrame = () => {
       const time = clock.getElapsedTime() * 0.65;
 
-      // Smooth mouse interpolation
       mouseX += (targetMouseX - mouseX) * 0.04;
       mouseY += (targetMouseY - mouseY) * 0.04;
 
-      // Gentle wave group parallax
       waveGroup.rotation.y = mouseX * 0.8;
       waveGroup.rotation.x = -Math.PI / 2.7 + mouseY * 0.5;
 
-      // Compute fluid compound sine waves for silk motion
       const positions = geometry.attributes.position as THREE.BufferAttribute;
       const colorAttr = geometry.attributes.color as THREE.BufferAttribute;
       const posArray = positions.array as Float32Array;
@@ -155,26 +144,27 @@ export default function ThreeHeroCanvas() {
         const x = posArray[i * 3];
         const y = posArray[i * 3 + 1];
 
-        // Smooth multi-frequency wave
-        const wave1 = Math.sin(x * 0.12 + time * 1.1) * Math.cos(y * 0.14 + time * 0.8) * 3.2;
+        const wave1 =
+          Math.sin(x * 0.12 + time * 1.1) *
+          Math.cos(y * 0.14 + time * 0.8) *
+          3.2;
         const wave2 = Math.sin(x * 0.22 - time * 0.7 + y * 0.18) * 1.6;
-        const wave3 = Math.cos(Math.sqrt(x * x + y * y) * 0.15 - time * 0.9) * 1.4;
+        const wave3 =
+          Math.cos(Math.sqrt(x * x + y * y) * 0.15 - time * 0.9) * 1.4;
 
         const newZ = wave1 + wave2 + wave3;
         posArray[i * 3 + 2] = newZ;
 
-        // Dynamic vertex color shifting based on wave height
         const heightFactor = Math.min(Math.max((newZ + 4) / 8, 0), 1);
-        let vertexColor: THREE.Color;
         if (heightFactor < 0.5) {
-          vertexColor = new THREE.Color().lerpColors(colorDeep, colorMid, heightFactor * 2);
+          scratchColor.lerpColors(colorDeep, colorMid, heightFactor * 2);
         } else {
-          vertexColor = new THREE.Color().lerpColors(colorMid, colorPeak, (heightFactor - 0.5) * 2);
+          scratchColor.lerpColors(colorMid, colorPeak, (heightFactor - 0.5) * 2);
         }
 
-        colArray[i * 3] = vertexColor.r;
-        colArray[i * 3 + 1] = vertexColor.g;
-        colArray[i * 3 + 2] = vertexColor.b;
+        colArray[i * 3] = scratchColor.r;
+        colArray[i * 3 + 1] = scratchColor.g;
+        colArray[i * 3 + 2] = scratchColor.b;
       }
 
       positions.needsUpdate = true;
@@ -184,11 +174,39 @@ export default function ThreeHeroCanvas() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const animate = () => {
+      if (!isVisible) {
+        animationFrameId = null;
+        return;
+      }
+      animationFrameId = requestAnimationFrame(animate);
+      renderFrame();
+    };
 
-    // Cleanup
+    // Pause WebGL loop when hero scrolls off-screen for smooth scrolling & battery life
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible && animationFrameId === null && !prefersReducedMotion) {
+          animate();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    if (prefersReducedMotion) {
+      renderFrame();
+    } else {
+      animate();
+    }
+
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
 
