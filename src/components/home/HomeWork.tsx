@@ -209,6 +209,12 @@ export default function HomeWork() {
                         : 4,
                 }}
                 key={project.slug}
+                sx={{
+                  display: {
+                    xs: idx >= 4 ? "none" : "block",
+                    sm: "block",
+                  },
+                }}
               >
                 <motion.div
                   initial={{ opacity: 0, y: 45, scale: 0.96 }}

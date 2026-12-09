@@ -12,25 +12,41 @@ const valuePropositions = [
     num: "01",
     title: "Business-First Approach",
     desc: "We understand your business goals and requirements before recommending solutions.",
-    icon: <BusinessCenterOutlinedIcon sx={{ fontSize: 24, color: "#3D765D" }} />,
+    icon: (
+      <BusinessCenterOutlinedIcon
+        sx={{ fontSize: { xs: 19, md: 24 }, color: "#3D765D" }}
+      />
+    ),
   },
   {
     num: "02",
     title: "Clear Communication",
     desc: "Stay informed throughout the project with transparent discussions and regular updates.",
-    icon: <ForumOutlinedIcon sx={{ fontSize: 24, color: "#3D765D" }} />,
+    icon: (
+      <ForumOutlinedIcon
+        sx={{ fontSize: { xs: 19, md: 24 }, color: "#3D765D" }}
+      />
+    ),
   },
   {
     num: "03",
     title: "Practical Solutions",
     desc: "We focus on solutions that address real business needs rather than unnecessary complexity.",
-    icon: <TuneOutlinedIcon sx={{ fontSize: 24, color: "#3D765D" }} />,
+    icon: (
+      <TuneOutlinedIcon
+        sx={{ fontSize: { xs: 19, md: 24 }, color: "#3D765D" }}
+      />
+    ),
   },
   {
     num: "04",
     title: "Ownership & Transparency",
     desc: "You maintain control over your project, assets, and essential account access.",
-    icon: <VerifiedUserOutlinedIcon sx={{ fontSize: 24, color: "#3D765D" }} />,
+    icon: (
+      <VerifiedUserOutlinedIcon
+        sx={{ fontSize: { xs: 19, md: 24 }, color: "#3D765D" }}
+      />
+    ),
   },
 ];
 
@@ -40,7 +56,7 @@ export default function HomeWhyWorkWithUs() {
       component="section"
       id="why-work-with-us"
       sx={{
-        py: { xs: 10, md: 14 },
+        py: { xs: 7, md: 14 },
         bgcolor: "#F7F7F2",
         position: "relative",
         overflow: "hidden",
@@ -59,7 +75,7 @@ export default function HomeWhyWorkWithUs() {
             sx={{
               maxWidth: { xs: "100%", sm: 760, md: 820 },
               textAlign: "left",
-              mb: { xs: 5, md: 7 },
+              mb: { xs: 3.5, md: 7 },
             }}
           >
             {/* Small Label Pill */}
@@ -142,7 +158,7 @@ export default function HomeWhyWorkWithUs() {
         </motion.div>
 
         {/* 2x2 Value Propositions Grid */}
-        <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
+        <Grid container spacing={{ xs: 1.6, sm: 2.5, md: 3.5 }}>
           {valuePropositions.map((item, idx) => (
             <Grid size={{ xs: 12, md: 6 }} key={item.num}>
               <motion.div
@@ -160,8 +176,8 @@ export default function HomeWhyWorkWithUs() {
                 <Box
                   sx={{
                     bgcolor: "#FFFFFF",
-                    p: { xs: 3.2, sm: 4 },
-                    borderRadius: { xs: "18px", md: "22px" },
+                    p: { xs: 2, sm: 3, md: 4 },
+                    borderRadius: { xs: "14px", md: "22px" },
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
@@ -187,15 +203,15 @@ export default function HomeWhyWorkWithUs() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        mb: 2.5,
+                        mb: { xs: 1.4, md: 2.5 },
                       }}
                     >
                       <Box
                         className="why-icon-box"
                         sx={{
-                          width: 46,
-                          height: 46,
-                          borderRadius: "12px",
+                          width: { xs: 36, md: 46 },
+                          height: { xs: 36, md: 46 },
+                          borderRadius: { xs: "10px", md: "12px" },
                           bgcolor: "rgba(61, 118, 93, 0.09)",
                           display: "flex",
                           alignItems: "center",
@@ -209,13 +225,13 @@ export default function HomeWhyWorkWithUs() {
                       <Typography
                         sx={{
                           fontFamily: "monospace",
-                          fontSize: "0.95rem",
+                          fontSize: { xs: "0.78rem", md: "0.95rem" },
                           fontWeight: 700,
                           color: "#3D765D",
                           letterSpacing: "0.04em",
                           bgcolor: "rgba(216, 229, 213, 0.45)",
-                          px: 1.4,
-                          py: 0.45,
+                          px: { xs: 1, md: 1.4 },
+                          py: { xs: 0.3, md: 0.45 },
                           borderRadius: "8px",
                         }}
                       >
@@ -227,10 +243,10 @@ export default function HomeWhyWorkWithUs() {
                       variant="h3"
                       sx={{
                         fontFamily: '"DM Serif Display", serif',
-                        fontSize: { xs: "1.3rem", sm: "1.45rem" },
+                        fontSize: { xs: "1.1rem", sm: "1.3rem", md: "1.45rem" },
                         fontWeight: 400,
                         color: "#183D35",
-                        mb: 1.2,
+                        mb: { xs: 0.65, md: 1.2 },
                         lineHeight: 1.3,
                       }}
                     >
@@ -239,8 +255,8 @@ export default function HomeWhyWorkWithUs() {
 
                     <Typography
                       sx={{
-                        fontSize: { xs: "0.95rem", sm: "1rem" },
-                        lineHeight: 1.65,
+                        fontSize: { xs: "0.86rem", sm: "0.95rem", md: "1rem" },
+                        lineHeight: { xs: 1.52, md: 1.65 },
                         color: "#52525B",
                         fontWeight: 400,
                       }}
@@ -256,7 +272,7 @@ export default function HomeWhyWorkWithUs() {
                       height: "3px",
                       borderRadius: "9999px",
                       bgcolor: "#D8E5D5",
-                      mt: 3,
+                      mt: { xs: 1.8, md: 3 },
                       transition: "width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease",
                     }}
                   />

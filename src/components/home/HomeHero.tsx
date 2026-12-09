@@ -24,28 +24,28 @@ const heroMetrics = [
     value: "Clear",
     title: "Clear Project Scope",
     desc: "We agree on the work, deliverables, timeline, and pricing before the project begins, so you know what to expect.",
-    icon: <VerifiedOutlinedIcon sx={{ fontSize: 20, color: "#3D765D" }} />,
+    icon: <VerifiedOutlinedIcon sx={{ fontSize: { xs: 16, md: 20 }, color: "#3D765D" }} />,
   },
 
   {
     value: "6",
     title: "Services Under One Roof",
     desc: "From websites and mobile apps to SEO, social media, advertising, and AI automation, you can get the right digital support in one place.",
-    icon: <CampaignOutlinedIcon sx={{ fontSize: 20, color: "#3D765D" }} />,
+    icon: <CampaignOutlinedIcon sx={{ fontSize: { xs: 16, md: 20 }, color: "#3D765D" }} />,
   },
 
   {
     value: "Direct",
     title: "Direct Communication",
     desc: "Discuss your requirements, feedback, and progress directly with the people working on your project.",
-    icon: <LockOutlinedIcon sx={{ fontSize: 20, color: "#3D765D" }} />,
+    icon: <LockOutlinedIcon sx={{ fontSize: { xs: 16, md: 20 }, color: "#3D765D" }} />,
   },
 
   {
     value: "Practical",
     title: "Built Around Your Business",
     desc: "We recommend the tools and approach based on what your business actually needs, rather than adding technology for the sake of it.",
-    icon: <SpeedOutlinedIcon sx={{ fontSize: 20, color: "#3D765D" }} />,
+    icon: <SpeedOutlinedIcon sx={{ fontSize: { xs: 16, md: 20 }, color: "#3D765D" }} />,
   },
 ];
 
@@ -61,8 +61,8 @@ export default function HomeHero() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        pt: { xs: 16, sm: 19, md: 22 },
-        pb: { xs: 12, md: 16 },
+        pt: { xs: 14, sm: 19, md: 22 },
+        pb: { xs: 8, md: 16 },
         background:
           "radial-gradient(120% 75% at 50% 0%, rgba(61, 118, 93, 0.08) 0%, rgba(216, 229, 213, 0.03) 45%, #FFFFFF 85%)",
         overflow: "hidden",
@@ -521,8 +521,8 @@ export default function HomeHero() {
         </Grid>
 
         {/* 4-Item Executive Trust & Performance Strip with Staggered Cascading Reveal */}
-        <Box sx={{ mt: { xs: 8, md: 11 } }}>
-          <Grid container spacing={2.5}>
+        <Box sx={{ mt: { xs: 5, sm: 7, md: 11 } }}>
+          <Grid container spacing={{ xs: 1.4, sm: 2, md: 2.5 }}>
             {heroMetrics.map((metric, idx) => (
               <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={idx}>
                 <motion.div
@@ -533,8 +533,8 @@ export default function HomeHero() {
                 >
                   <Box
                     sx={{
-                      p: 2.8,
-                      borderRadius: "20px",
+                      p: { xs: 1.8, sm: 2.4, md: 2.8 },
+                      borderRadius: { xs: "14px", md: "20px" },
                       bgcolor: "#FFFFFF",
                       border: "1px solid rgba(24, 61, 53, 0.08)",
                       boxShadow: "0 2px 8px rgba(24, 61, 53, 0.02)",
@@ -551,10 +551,10 @@ export default function HomeHero() {
                     }}
                   >
                     <Box>
-                      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1.5 }}>
+                      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: { xs: 0.9, md: 1.5 } }}>
                         <Typography
                           sx={{
-                            fontSize: "1.75rem",
+                            fontSize: { xs: "1.25rem", sm: "1.5rem", md: "1.75rem" },
                             fontWeight: 800,
                             color: "#3D765D",
                             letterSpacing: "-0.03em",
@@ -565,8 +565,8 @@ export default function HomeHero() {
                         </Typography>
                         <Box
                           sx={{
-                            width: 32,
-                            height: 32,
+                            width: { xs: 28, md: 32 },
+                            height: { xs: 28, md: 32 },
                             borderRadius: "8px",
                             bgcolor: "rgba(61, 118, 93, 0.08)",
                             display: "flex",
@@ -580,19 +580,19 @@ export default function HomeHero() {
                       <Typography
                         sx={{
                           fontFamily: '"DM Serif Display", serif',
-                          fontSize: "1.05rem",
+                          fontSize: { xs: "0.96rem", md: "1.05rem" },
                           fontWeight: 400,
                           color: "#183D35",
-                          mb: 0.8,
+                          mb: { xs: 0.45, md: 0.8 },
                         }}
                       >
                         {metric.title}
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: "0.825rem",
+                          fontSize: { xs: "0.78rem", md: "0.825rem" },
                           color: "#52525B",
-                          lineHeight: 1.6,
+                          lineHeight: { xs: 1.48, md: 1.6 },
                         }}
                       >
                         {metric.desc}

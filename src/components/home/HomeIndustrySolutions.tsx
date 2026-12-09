@@ -446,7 +446,16 @@ export default function HomeIndustrySolutions() {
             );
 
             return (
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={item.title}>
+              <Grid
+                size={{ xs: 12, sm: 6, lg: 3 }}
+                key={item.title}
+                sx={{
+                  display: {
+                    xs: idx >= 4 ? "none" : "block",
+                    sm: "block",
+                  },
+                }}
+              >
                 <motion.div
                   initial={{ opacity: 0, y: 36, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
